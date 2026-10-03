@@ -1,0 +1,2629 @@
+<!doctype html>
+<html lang="id" class="h-full bg-slate-100">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Kelola - Yayasan Bina Umat Sawunggaling</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              emerald: {
+                850: "#064e3b",
+                900: "#065f46",
+                950: "#022c22",
+              },
+              gold: {
+                300: "#fde047",
+                400: "#facc15",
+                500: "#eab308",
+                600: "#ca8a04",
+                700: "#a16207",
+              },
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "Inter", "sans-serif"],
+              arabic: ["Amiri", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- jsPDF, AutoTable & SheetJS (Excel) Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Export Engine Helper -->
+    <script src="export_engine.js"></script>
+
+    <style>
+      .bg-islamic-pattern {
+        background-color: #022c22;
+        background-image:
+          radial-gradient(#ca8a04 0.75px, transparent 0.75px),
+          radial-gradient(#ca8a04 0.75px, #022c22 0.75px);
+        background-size: 24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+      .sidebar-item.active {
+        background-color: #047857;
+        color: #ffffff;
+        font-weight: 700;
+        border-left: 4px solid #facc15;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #10b981;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #047857;
+      }
+    </style>
+  </head>
+  <body
+    class="h-full font-sans antialiased text-slate-800 bg-slate-100 flex flex-col"
+  >
+    <header
+      class="bg-emerald-950 text-white border-b border-emerald-800 sticky top-0 z-30 shadow-md"
+    >
+      <div
+        class="px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4"
+      >
+        <!-- Left Branding & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <button
+            onclick="toggleSidebar()"
+            class="lg:hidden text-emerald-200 hover:text-white p-2 rounded-lg focus:outline-none hover:bg-emerald-800"
+          >
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+
+          <a href="index.html" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 flex-shrink-0 relative">
+              <img
+                src="Logo Yayasan.png"
+                alt="Logo Yayasan"
+                id="top-logo-img"
+                onerror="
+                  this.onerror = null;
+                  this.classList.add('hidden');
+                  document
+                    .getElementById('top-logo-fallback')
+                    .classList.remove('hidden');
+                "
+                class="w-full h-full object-contain drop-shadow"
+              />
+              <div id="top-logo-fallback" class="hidden w-full h-full">
+                <svg viewBox="0 0 200 200" class="w-full h-full">
+                  <circle cx="100" cy="100" r="95" fill="#facc15" />
+                  <circle cx="100" cy="100" r="85" fill="#022c22" />
+                  <path d="M 70,82 C 70,44 130,44 130,82 Z" fill="#facc15" />
+                </svg>
+              </div>
+            </div>
+            <div class="hidden sm:block">
+              <h1
+                class="text-sm font-extrabold text-white tracking-wide uppercase leading-tight"
+              >
+                YAYASAN BINA UMAT
+              </h1>
+              <p class="text-[10px] text-gold-400 font-semibold">
+                Sawunggaling Surabaya • Panel Dashboard
+              </p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Right Controls & User Info -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Demo Mode Switcher -->
+          <div
+            class="hidden md:flex items-center bg-emerald-900 border border-emerald-700 rounded-xl p-1 text-xs"
+          >
+            <span class="text-[10px] text-emerald-300 font-bold px-2 uppercase"
+              >Mode Demo:</span
+            >
+            <button
+              onclick="switchRole('pengurus')"
+              id="role-btn-pengurus"
+              class="px-2.5 py-1 rounded-lg bg-gold-500 text-slate-950 font-bold shadow transition"
+            >
+              Pengurus
+            </button>
+            <button
+              onclick="switchRole('jamaah')"
+              id="role-btn-jamaah"
+              class="px-2.5 py-1 rounded-lg text-emerald-200 hover:text-white transition"
+            >
+              Jamaah
+            </button>
+          </div>
+
+          <!-- Main Website Link -->
+          <a
+            href="index.html"
+            class="hidden sm:flex items-center gap-1.5 bg-emerald-800 hover:bg-emerald-700 text-emerald-100 px-3 py-2 rounded-xl text-xs font-bold transition border border-emerald-700"
+          >
+            <i class="fa-solid fa-globe text-gold-400"></i>
+            <span>Website Utama</span>
+          </a>
+
+          <!-- User Profile Dropdown -->
+          <div
+            class="relative flex items-center gap-2 pl-2 border-l border-emerald-800"
+          >
+            <div
+              id="dash-avatar"
+              class="w-9 h-9 rounded-full bg-gold-500 text-slate-950 font-black flex items-center justify-center text-sm border-2 border-gold-400 shadow"
+            >
+              P
+            </div>
+            <div class="text-left hidden xl:block">
+              <div
+                id="dash-user-name"
+                class="font-bold text-xs text-white leading-tight"
+              >
+                H. Rahmat Hidayat
+              </div>
+              <span
+                id="dash-role-badge"
+                class="bg-gold-500/20 text-gold-400 border border-gold-500/40 text-[9px] font-extrabold px-1.5 py-0.2 rounded uppercase"
+                >Pengurus Yayasan</span
+              >
+            </div>
+            <a
+              href="login.html"
+              class="ml-1 text-rose-300 hover:text-rose-100 p-2 rounded-lg hover:bg-emerald-800/60 transition"
+              title="Keluar (Logout)"
+            >
+              <i class="fa-solid fa-right-from-bracket text-base"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex flex-grow overflow-hidden relative">
+      <!-- Sidebar Navigation Drawer -->
+      <aside
+        id="sidebar-drawer"
+        class="fixed lg:static inset-y-0 left-0 z-20 w-64 bg-slate-900 text-slate-300 flex flex-col transition-transform duration-300 transform -translate-x-full lg:translate-x-0 border-r border-slate-800"
+      >
+        <div
+          class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between lg:hidden"
+        >
+          <span
+            class="text-xs font-bold text-slate-400 uppercase tracking-wider"
+            >Menu Navigasi</span
+          >
+          <button
+            onclick="toggleSidebar()"
+            class="text-slate-400 hover:text-white"
+          >
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav
+          class="flex-1 px-3 py-4 space-y-1 overflow-y-auto text-xs font-medium"
+        >
+          <div
+            class="text-[10px] font-bold text-slate-500 uppercase px-3 pb-2 pt-1 tracking-wider"
+          >
+            Utama & Laporan
+          </div>
+
+          <button
+            onclick="switchTab('overview')"
+            id="nav-overview"
+            class="sidebar-item active w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-slate-800 hover:text-white transition"
+          >
+            <i class="fa-solid fa-chart-pie w-4 text-center text-sm"></i>
+            <span>Ringkasan / Overview</span>
+          </button>
+
+          <button
+            onclick="switchTab('keuangan')"
+            id="nav-keuangan"
+            class="sidebar-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-slate-800 hover:text-white transition"
+          >
+            <i
+              class="fa-solid fa-hand-holding-dollar w-4 text-center text-sm"
+            ></i>
+            <span>Keuangan & UPZ (ZIS)</span>
+          </button>
+
+          <button
+            onclick="switchTab('p2k')"
+            id="nav-p2k"
+            class="sidebar-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-slate-800 hover:text-white transition"
+          >
+            <i class="fa-solid fa-truck-medical w-4 text-center text-sm"></i>
+            <span>Layanan P2K & Proyek</span>
+          </button>
+
+          <div
+            class="text-[10px] font-bold text-slate-500 uppercase px-3 pb-2 pt-4 tracking-wider"
+          >
+            Manajemen Operational
+          </div>
+
+          <button
+            onclick="switchTab('takmir')"
+            id="nav-takmir"
+            class="sidebar-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-slate-800 hover:text-white transition"
+          >
+            <i class="fa-solid fa-kaaba w-4 text-center text-sm"></i>
+            <span>Takmir & Agenda Shalat</span>
+          </button>
+
+          <button
+            onclick="switchTab('pengumuman')"
+            id="nav-pengumuman"
+            class="sidebar-item pengurus-only w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-slate-800 hover:text-white transition"
+          >
+            <i class="fa-solid fa-bullhorn w-4 text-center text-sm"></i>
+            <span>Kelola Pengumuman</span>
+          </button>
+
+          <button
+            onclick="switchTab('jamaah')"
+            id="nav-jamaah"
+            class="sidebar-item pengurus-only w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-slate-800 hover:text-white transition"
+          >
+            <i class="fa-solid fa-users w-4 text-center text-sm"></i>
+            <span>Data Jamaah & Pengurus</span>
+          </button>
+
+          <div
+            class="text-[10px] font-bold text-slate-500 uppercase px-3 pb-2 pt-4 tracking-wider"
+          >
+            Pengaturan
+          </div>
+
+          <button
+            onclick="switchTab('profil')"
+            id="nav-profil"
+            class="sidebar-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-slate-800 hover:text-white transition"
+          >
+            <i class="fa-solid fa-user-gear w-4 text-center text-sm"></i>
+            <span>Profil Saya</span>
+          </button>
+        </nav>
+
+        <!-- Bottom System Info -->
+        <div
+          class="p-4 bg-slate-950 border-t border-slate-800 text-[11px] text-slate-500 flex items-center justify-between"
+        >
+          <div>
+            <p class="font-bold text-slate-300">Versi Dashboard 2.4</p>
+            <p class="text-[10px]">Sawunggaling Tech</p>
+          </div>
+          <span
+            class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
+            title="System Online"
+          ></span>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <section id="sec-overview" class="tab-page space-y-6">
+          <!-- Welcome Banner -->
+          <div
+            class="bg-gradient-to-r from-emerald-900 via-emerald-850 to-emerald-950 text-white p-6 sm:p-8 rounded-3xl shadow-xl relative overflow-hidden bg-islamic-pattern"
+          >
+            <div class="relative z-10 max-w-3xl space-y-2">
+              <span
+                class="bg-gold-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider"
+                >Assalamu'alaikum Wr. Wb.</span
+              >
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Selamat Datang di Portal Kelola Yayasan
+              </h2>
+              <p class="text-emerald-100 text-xs sm:text-sm leading-relaxed">
+                Pantau pergerakan ZIS, permintaan layanan pemulasaran 24 jam
+                P2K, serta agenda kegiatan kemakmuran Masjid Bina Umat
+                Sawunggaling.
+              </p>
+            </div>
+          </div>
+
+          <!-- Emergency Alert Callout (If active emergency) -->
+          <div
+            class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm"
+          >
+            <div class="flex items-center gap-3.5">
+              <span class="relative flex h-4 w-4 flex-shrink-0">
+                <span
+                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"
+                ></span>
+                <span
+                  class="relative inline-flex rounded-full h-4 w-4 bg-rose-600"
+                ></span>
+              </span>
+              <div>
+                <h4 class="font-bold text-rose-950 text-sm">
+                  PERMOHONAN PEMULASARAN DARURAT (1 Panggilan Aktif)
+                </h4>
+                <p class="text-xs text-rose-800">
+                  Pelapor: Bp. Hendra (Sawunggaling IV No. 12) • Panggilan
+                  diterima 15 menit lalu.
+                </p>
+              </div>
+            </div>
+            <button
+              onclick="switchTab('p2k')"
+              class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition flex-shrink-0 shadow"
+            >
+              Proses Sekarang →
+            </button>
+          </div>
+
+          <!-- 4 Stat Counter Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div
+              class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-xs text-slate-500 font-bold uppercase">
+                  ZIS Masuk Bulan Ini
+                </p>
+                <h3 class="text-2xl font-black text-emerald-800 mt-1">
+                  Rp 94.500.000
+                </h3>
+                <span class="text-[10px] font-semibold text-emerald-600"
+                  ><i class="fa-solid fa-arrow-up"></i> +12% dari bulan
+                  lalu</span
+                >
+              </div>
+              <div
+                class="w-12 h-12 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center text-xl"
+              >
+                <i class="fa-solid fa-wallet"></i>
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-xs text-slate-500 font-bold uppercase">
+                  Penyaluran Mustahik
+                </p>
+                <h3 class="text-2xl font-black text-slate-900 mt-1">
+                  Rp 83.300.000
+                </h3>
+                <span class="text-[10px] font-semibold text-slate-500"
+                  >185 Kepala Keluarga</span
+                >
+              </div>
+              <div
+                class="w-12 h-12 bg-gold-100 text-gold-700 rounded-2xl flex items-center justify-center text-xl"
+              >
+                <i class="fa-solid fa-hand-holding-heart"></i>
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-xs text-slate-500 font-bold uppercase">
+                  Layanan P2K Bulan Ini
+                </p>
+                <h3 class="text-2xl font-black text-rose-700 mt-1">
+                  12 Jenazah
+                </h3>
+                <span class="text-[10px] font-semibold text-rose-600"
+                  >1 Aktif Berjalan</span
+                >
+              </div>
+              <div
+                class="w-12 h-12 bg-rose-100 text-rose-700 rounded-2xl flex items-center justify-center text-xl"
+              >
+                <i class="fa-solid fa-truck-medical"></i>
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-xs text-slate-500 font-bold uppercase">
+                  Jamaah Terdaftar
+                </p>
+                <h3 class="text-2xl font-black text-slate-900 mt-1">
+                  428 Orang
+                </h3>
+                <span class="text-[10px] font-semibold text-blue-600"
+                  >+8 Akun Minggu Ini</span
+                >
+              </div>
+              <div
+                class="w-12 h-12 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-xl"
+              >
+                <i class="fa-solid fa-users"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Verification Table & Progress Bars -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Table: Pending Verification -->
+            <div
+              class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"
+            >
+              <div class="flex items-center justify-between">
+                <h3
+                  class="font-bold text-slate-900 text-base flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-clock-rotate-left text-emerald-700"></i>
+                  Setoran ZIS Perlu Verifikasi
+                </h3>
+                <button
+                  onclick="switchTab('keuangan')"
+                  class="text-xs text-emerald-700 font-bold hover:underline"
+                >
+                  Lihat Semua →
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left text-slate-600">
+                  <thead
+                    class="text-[10px] uppercase bg-slate-100 text-slate-700"
+                  >
+                    <tr>
+                      <th class="p-3">Donatur</th>
+                      <th class="p-3">Jenis Donasi</th>
+                      <th class="p-3">Nominal</th>
+                      <th class="p-3">Bukti</th>
+                      <th class="p-3">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr>
+                      <td class="p-3 font-bold text-slate-900">
+                        H. Gunawan S.
+                      </td>
+                      <td class="p-3">Zakat Penghasilan</td>
+                      <td class="p-3 font-extrabold text-emerald-700">
+                        Rp 2.500.000
+                      </td>
+                      <td class="p-3">
+                        <button
+                          onclick="
+                            openProofModal(
+                              'H. Gunawan S.',
+                              'Zakat Penghasilan',
+                              'Rp 2.500.000',
+                            )
+                          "
+                          class="text-emerald-700 hover:underline font-bold"
+                        >
+                          Lihat Foto
+                        </button>
+                      </td>
+                      <td class="p-3">
+                        <button
+                          onclick="approveDeposit(this)"
+                          class="bg-emerald-700 text-white font-bold px-2.5 py-1 rounded-lg text-[10px] hover:bg-emerald-800 transition"
+                        >
+                          Verifikasi
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-bold text-slate-900">
+                        Ibu Hj. Ratna
+                      </td>
+                      <td class="p-3">Infaq Pembangunan TPQ</td>
+                      <td class="p-3 font-extrabold text-emerald-700">
+                        Rp 1.000.000
+                      </td>
+                      <td class="p-3">
+                        <button
+                          onclick="
+                            openProofModal(
+                              'Ibu Hj. Ratna',
+                              'Infaq Pembangunan TPQ',
+                              'Rp 1.000.000',
+                            )
+                          "
+                          class="text-emerald-700 hover:underline font-bold"
+                        >
+                          Lihat Foto
+                        </button>
+                      </td>
+                      <td class="p-3">
+                        <button
+                          onclick="approveDeposit(this)"
+                          class="bg-emerald-700 text-white font-bold px-2.5 py-1 rounded-lg text-[10px] hover:bg-emerald-800 transition"
+                        >
+                          Verifikasi
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Side Progress Widgets -->
+            <div class="lg:col-span-4 space-y-6">
+              <!-- Target ZIS Widget -->
+              <div
+                class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3"
+              >
+                <h4 class="font-bold text-slate-900 text-sm">
+                  Target ZIS Bulan Ini
+                </h4>
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-emerald-700 font-bold">Rp 94.500.000</span>
+                  <span class="text-slate-500">Target: 100 Juta</span>
+                </div>
+                <div
+                  class="w-full bg-slate-100 h-3 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="bg-gradient-to-r from-emerald-600 to-gold-500 h-full rounded-full"
+                    style="width: 94.5%"
+                  ></div>
+                </div>
+                <p class="text-[11px] text-slate-500">
+                  Tercapai 94.5% dari target bulanan UPZ.
+                </p>
+              </div>
+
+              <!-- TPQ Construction Widget -->
+              <div
+                class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3"
+              >
+                <h4 class="font-bold text-slate-900 text-sm">
+                  Progres Renovasi Gedung TPQ
+                </h4>
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-amber-800 font-bold">Rp 195.000.000</span>
+                  <span class="text-slate-500">Target: 250 Juta</span>
+                </div>
+                <div
+                  class="w-full bg-slate-100 h-3 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="bg-gradient-to-r from-amber-500 to-emerald-600 h-full rounded-full"
+                    style="width: 78%"
+                  ></div>
+                </div>
+                <p class="text-[11px] text-slate-500">
+                  Pengerjaan fisik Tahap 2 selesai 78%.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-keuangan" class="tab-page space-y-6 hidden">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div>
+              <h2 class="text-2xl font-bold text-slate-900">
+                Laporan Keuangan & Penyaluran UPZ
+              </h2>
+              <p class="text-xs text-slate-500">
+                Pencatatan Zakat, Infak, dan Sedekah terstruktur & akuntabel.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <button
+                onclick="openManualTransModal()"
+                class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow"
+              >
+                <i class="fa-solid fa-plus"></i> Tambah Transaksi
+              </button>
+              <button
+                onclick="exportReport('PDF')"
+                class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-bold px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-solid fa-file-pdf text-red-600"></i> Export PDF
+              </button>
+              <button
+                onclick="exportReport('Excel')"
+                class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-bold px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-solid fa-file-excel text-emerald-600"></i> Export
+                Excel
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Data Table -->
+          <div
+            class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden p-6 space-y-4"
+          >
+            <!-- Filters -->
+            <div
+              class="flex flex-col sm:flex-row items-center justify-between gap-4"
+            >
+              <input
+                type="text"
+                id="zis-search"
+                onkeyup="filterZisTable()"
+                placeholder="Cari nama donatur..."
+                class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+              />
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <select
+                  id="zis-filter-status"
+                  onchange="filterZisTable()"
+                  class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none"
+                >
+                  <option value="ALL">Semua Status</option>
+                  <option value="Selesai">Selesai</option>
+                  <option value="Menunggu">Menunggu Verifikasi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table
+                id="table-zis"
+                class="w-full text-xs text-left text-slate-600"
+              >
+                <thead
+                  class="text-[10px] uppercase bg-slate-100 text-slate-700"
+                >
+                  <tr>
+                    <th class="p-3">ID Transaksi</th>
+                    <th class="p-3">Tanggal</th>
+                    <th class="p-3">Donatur</th>
+                    <th class="p-3">Jenis ZIS</th>
+                    <th class="p-3">Bank</th>
+                    <th class="p-3">Nominal</th>
+                    <th class="p-3">Status</th>
+                    <th class="p-3">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-mono font-bold text-slate-500">
+                      #ZIS-9021
+                    </td>
+                    <td class="p-3">25/09/2026</td>
+                    <td class="p-3 font-bold text-slate-900">H. Gunawan S.</td>
+                    <td class="p-3">Zakat Penghasilan</td>
+                    <td class="p-3">BSI</td>
+                    <td class="p-3 font-extrabold text-emerald-700">
+                      Rp 2.500.000
+                    </td>
+                    <td class="p-3">
+                      <span
+                        class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full"
+                        >Menunggu</span
+                      >
+                    </td>
+                    <td class="p-3 flex items-center gap-1.5 flex-wrap">
+                      <button
+                        onclick="approveDeposit(this)"
+                        class="bg-emerald-700 text-white font-bold px-2.5 py-1 rounded-lg text-[10px] hover:bg-emerald-800 transition"
+                      >
+                        Verifikasi
+                      </button>
+                      <button
+                        onclick="
+                          exportSingleReceiptPdf(
+                            '9021',
+                            'H. Gunawan S.',
+                            'Zakat Penghasilan',
+                            'BSI',
+                            'Rp 2.500.000',
+                            '25/09/2026',
+                          )
+                        "
+                        class="bg-slate-100 hover:bg-emerald-50 text-emerald-800 border border-slate-300 font-bold px-2 py-1 rounded-lg text-[10px] transition flex items-center gap-1"
+                        title="Cetak Kwitansi Resmi PDF"
+                      >
+                        <i class="fa-solid fa-receipt text-emerald-600"></i>
+                        Kwitansi
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-mono font-bold text-slate-500">
+                      #ZIS-9020
+                    </td>
+                    <td class="p-3">24/09/2026</td>
+                    <td class="p-3 font-bold text-slate-900">Dr. H. Subagyo</td>
+                    <td class="p-3">Zakat Maal</td>
+                    <td class="p-3">BCA</td>
+                    <td class="p-3 font-extrabold text-emerald-700">
+                      Rp 5.000.000
+                    </td>
+                    <td class="p-3">
+                      <span
+                        class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full"
+                        >Selesai</span
+                      >
+                    </td>
+                    <td class="p-3 flex items-center gap-1.5 flex-wrap">
+                      <span class="text-slate-400 text-[10px] italic"
+                        >Verified</span
+                      >
+                      <button
+                        onclick="
+                          exportSingleReceiptPdf(
+                            '9020',
+                            'Dr. H. Subagyo',
+                            'Zakat Maal',
+                            'BCA',
+                            'Rp 5.000.000',
+                            '24/09/2026',
+                          )
+                        "
+                        class="bg-slate-100 hover:bg-emerald-50 text-emerald-800 border border-slate-300 font-bold px-2 py-1 rounded-lg text-[10px] transition flex items-center gap-1"
+                        title="Cetak Kwitansi Resmi PDF"
+                      >
+                        <i class="fa-solid fa-receipt text-emerald-600"></i>
+                        Kwitansi
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-mono font-bold text-slate-500">
+                      #ZIS-9019
+                    </td>
+                    <td class="p-3">23/09/2026</td>
+                    <td class="p-3 font-bold text-slate-900">Ibu Hj. Ratna</td>
+                    <td class="p-3">Infaq Pembangunan TPQ</td>
+                    <td class="p-3">QRIS</td>
+                    <td class="p-3 font-extrabold text-emerald-700">
+                      Rp 1.000.000
+                    </td>
+                    <td class="p-3">
+                      <span
+                        class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full"
+                        >Selesai</span
+                      >
+                    </td>
+                    <td class="p-3 flex items-center gap-1.5 flex-wrap">
+                      <span class="text-slate-400 text-[10px] italic"
+                        >Verified</span
+                      >
+                      <button
+                        onclick="
+                          exportSingleReceiptPdf(
+                            '9019',
+                            'Ibu Hj. Ratna',
+                            'Infaq Pembangunan TPQ',
+                            'QRIS',
+                            'Rp 1.000.000',
+                            '23/09/2026',
+                          )
+                        "
+                        class="bg-slate-100 hover:bg-emerald-50 text-emerald-800 border border-slate-300 font-bold px-2 py-1 rounded-lg text-[10px] transition flex items-center gap-1"
+                        title="Cetak Kwitansi Resmi PDF"
+                      >
+                        <i class="fa-solid fa-receipt text-emerald-600"></i>
+                        Kwitansi
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-mono font-bold text-slate-500">
+                      #ZIS-9018
+                    </td>
+                    <td class="p-3">23/09/2026</td>
+                    <td class="p-3 font-bold text-slate-900">Hamba Allah</td>
+                    <td class="p-3">Sedekah Subuh</td>
+                    <td class="p-3">BSI</td>
+                    <td class="p-3 font-extrabold text-emerald-700">
+                      Rp 250.000
+                    </td>
+                    <td class="p-3">
+                      <span
+                        class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full"
+                        >Selesai</span
+                      >
+                    </td>
+                    <td class="p-3 flex items-center gap-1.5 flex-wrap">
+                      <span class="text-slate-400 text-[10px] italic"
+                        >Verified</span
+                      >
+                      <button
+                        onclick="
+                          exportSingleReceiptPdf(
+                            '9018',
+                            'Hamba Allah',
+                            'Sedekah Subuh',
+                            'BSI',
+                            'Rp 250.000',
+                            '23/09/2026',
+                          )
+                        "
+                        class="bg-slate-100 hover:bg-emerald-50 text-emerald-800 border border-slate-300 font-bold px-2 py-1 rounded-lg text-[10px] transition flex items-center gap-1"
+                        title="Cetak Kwitansi Resmi PDF"
+                      >
+                        <i class="fa-solid fa-receipt text-emerald-600"></i>
+                        Kwitansi
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-mono font-bold text-slate-500">
+                      #ZIS-9017
+                    </td>
+                    <td class="p-3">22/09/2026</td>
+                    <td class="p-3 font-bold text-slate-900">
+                      Bpk. Ahmad Fauzi
+                    </td>
+                    <td class="p-3">Zakat Maal</td>
+                    <td class="p-3">BSI</td>
+                    <td class="p-3 font-extrabold text-emerald-700">
+                      Rp 3.500.000
+                    </td>
+                    <td class="p-3">
+                      <span
+                        class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full"
+                        >Selesai</span
+                      >
+                    </td>
+                    <td class="p-3 flex items-center gap-1.5 flex-wrap">
+                      <span class="text-slate-400 text-[10px] italic"
+                        >Verified</span
+                      >
+                      <button
+                        onclick="
+                          exportSingleReceiptPdf(
+                            '9017',
+                            'Bpk. Ahmad Fauzi',
+                            'Zakat Maal',
+                            'BSI',
+                            'Rp 3.500.000',
+                            '22/09/2026',
+                          )
+                        "
+                        class="bg-slate-100 hover:bg-emerald-50 text-emerald-800 border border-slate-300 font-bold px-2 py-1 rounded-lg text-[10px] transition flex items-center gap-1"
+                        title="Cetak Kwitansi Resmi PDF"
+                      >
+                        <i class="fa-solid fa-receipt text-emerald-600"></i>
+                        Kwitansi
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Nisab Reference Card -->
+          <div
+            class="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-xs text-amber-950 space-y-1"
+          >
+            <h4
+              class="font-bold text-amber-900 flex items-center gap-1.5 text-sm"
+            >
+              <i class="fa-solid fa-calculator text-amber-600"></i> Referensi
+              Nisab Zakat (Tahun 2026)
+            </h4>
+            <p>
+              • <strong>Zakat Penghasilan:</strong> Nisab 85 gr emas = Rp
+              7.791.666/bulan (Kadar 2,5%).
+            </p>
+            <p>
+              • <strong>Zakat Maal / Harta:</strong> Nisab 85 gr emas = Rp
+              93.500.000 per tahun (Kadar 2,5%).
+            </p>
+          </div>
+        </section>
+
+        <section id="sec-p2k" class="tab-page space-y-6 hidden">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">
+              Layanan P2K & Pembangunan
+            </h2>
+            <p class="text-xs text-slate-500">
+              Pemulasaran Jenazah 24 Jam dan Pengawasan Renovasi Gedung TPQ.
+            </p>
+          </div>
+
+          <!-- Active Ambulance Tracker -->
+          <div
+            class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6"
+          >
+            <div
+              class="flex items-center justify-between border-b border-slate-100 pb-4"
+            >
+              <h3
+                class="font-bold text-slate-900 text-base flex items-center gap-2"
+              >
+                <i class="fa-solid fa-truck-medical text-rose-600"></i> Status
+                Panggilan Pemulasaran Aktif
+              </h3>
+              <span
+                class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-full"
+                >1 Panggilan Berjalan</span
+              >
+            </div>
+
+            <!-- Step Tracker Card -->
+            <div
+              class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-6"
+            >
+              <div
+                class="flex flex-col sm:flex-row justify-between sm:items-center gap-2"
+              >
+                <div>
+                  <span class="text-[10px] font-bold text-slate-500 uppercase"
+                    >Almarhum/Almarhumah</span
+                  >
+                  <h4 class="font-bold text-slate-900 text-base">
+                    Alm. Bp. Sastro Digdo
+                  </h4>
+                  <p class="text-xs text-slate-500">
+                    Alamat Duka: Sawunggaling IV No. 12 • Pelapor: Bp. Hendra
+                    (Putra)
+                  </p>
+                </div>
+                <button
+                  onclick="advanceP2KStep()"
+                  class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition"
+                >
+                  Lanjutkan Tahap Selanjutnya →
+                </button>
+              </div>
+
+              <!-- 4 Step Flow Visual -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+                <div
+                  class="bg-emerald-700 text-white p-3 rounded-xl text-center"
+                >
+                  <span class="text-[10px] text-gold-300 font-bold block"
+                    >TAHAP 1</span
+                  >
+                  <span class="text-xs font-bold">Panggilan Diterima</span>
+                  <i
+                    class="fa-solid fa-circle-check text-xs text-gold-300 block mt-1"
+                  ></i>
+                </div>
+
+                <div
+                  id="p2k-step-2"
+                  class="bg-emerald-700 text-white p-3 rounded-xl text-center"
+                >
+                  <span class="text-[10px] text-gold-300 font-bold block"
+                    >TAHAP 2</span
+                  >
+                  <span class="text-xs font-bold">Tim & Ambulans Meluncur</span>
+                  <i
+                    class="fa-solid fa-circle-check text-xs text-gold-300 block mt-1"
+                  ></i>
+                </div>
+
+                <div
+                  id="p2k-step-3"
+                  class="bg-amber-500 text-slate-950 p-3 rounded-xl text-center font-bold"
+                >
+                  <span class="text-[10px] text-slate-900 font-bold block"
+                    >TAHAP 3</span
+                  >
+                  <span class="text-xs">Pemandikan & Kafan</span>
+                  <i
+                    class="fa-solid fa-spinner animate-spin text-xs block mt-1"
+                  ></i>
+                </div>
+
+                <div
+                  id="p2k-step-4"
+                  class="bg-slate-200 text-slate-500 p-3 rounded-xl text-center"
+                >
+                  <span class="text-[10px] font-bold block">TAHAP 4</span>
+                  <span class="text-xs font-bold">Pemakaman</span>
+                  <i class="fa-regular fa-clock text-xs block mt-1"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Construction Progress Breakdown -->
+          <div
+            class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"
+          >
+            <h3 class="font-bold text-slate-900 text-base">
+              Rincian Anggaran Renovasi TPQ (Lantai 2)
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left text-slate-600">
+                <thead
+                  class="text-[10px] uppercase bg-slate-100 text-slate-700"
+                >
+                  <tr>
+                    <th class="p-3">Item Pekerjaan</th>
+                    <th class="p-3">Anggaran</th>
+                    <th class="p-3">Realisasi</th>
+                    <th class="p-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="p-3 font-semibold text-slate-900">
+                      Pengerjaan Struktur & Cor Lantai 2
+                    </td>
+                    <td class="p-3">Rp 120.000.000</td>
+                    <td class="p-3 text-emerald-700 font-bold">
+                      Rp 120.000.000
+                    </td>
+                    <td class="p-3">
+                      <span
+                        class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded"
+                        >Selesai</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-slate-900">
+                      Pemasangan Dinding Keramik & Atap
+                    </td>
+                    <td class="p-3">Rp 75.000.000</td>
+                    <td class="p-3 text-emerald-700 font-bold">
+                      Rp 75.000.000
+                    </td>
+                    <td class="p-3">
+                      <span
+                        class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded"
+                        >Selesai</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-slate-900">
+                      Instalasi Listrik, AC & Perapihan Cat
+                    </td>
+                    <td class="p-3">Rp 55.000.000</td>
+                    <td class="p-3 text-amber-700 font-bold">Rp 0</td>
+                    <td class="p-3">
+                      <span
+                        class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded"
+                        >Proses Galang Dana</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-takmir" class="tab-page space-y-6 hidden">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">
+              Takmir & Jadwal Ibadah
+            </h2>
+            <p class="text-xs text-slate-500">
+              Jadwal Khatib Jumat dan Kalender Kajian Rutin Masjid.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div
+              class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"
+            >
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-slate-900 text-base">
+                  Jadwal Khatib Jumat Bulan Ini
+                </h3>
+                <button
+                  onclick="openEditScheduleModal()"
+                  class="text-xs text-emerald-700 font-bold hover:underline"
+                >
+                  + Edit Jadwal
+                </button>
+              </div>
+              <div id="dashboard-khatib-list" class="space-y-3 text-xs"></div>
+            </div>
+
+            <div
+              class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"
+            >
+              <h3 class="font-bold text-slate-900 text-base">
+                Kalender Kajian Rutin
+              </h3>
+              <div id="dashboard-kajian-list" class="space-y-3 text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-pengumuman" class="tab-page space-y-6 hidden">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div>
+              <h2 class="text-2xl font-bold text-slate-900">
+                Kelola Pengumuman & Berita
+              </h2>
+              <p class="text-xs text-slate-500">
+                Publikasikan informasi terbaru ke halaman utama website.
+              </p>
+            </div>
+            <button
+              onclick="openAddAnnounceModal()"
+              class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow"
+            >
+              <i class="fa-solid fa-plus"></i> Tambah Pengumuman Baru
+            </button>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden p-6"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left text-slate-600">
+                <thead
+                  class="text-[10px] uppercase bg-slate-100 text-slate-700"
+                >
+                  <tr>
+                    <th class="p-3">Kategori</th>
+                    <th class="p-3">Judul Pengumuman</th>
+                    <th class="p-3">Tanggal Terbit</th>
+                    <th class="p-3">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="announcement-table-body"
+                  class="divide-y divide-slate-100"
+                >
+                  <tr
+                    data-category="Agenda Rutin"
+                    data-title="Kajian Subuh Tematik: Membangun Ekonomi Keluarga Syar'i"
+                    data-content="Kajian subuh tematik membahas membangun ekonomi keluarga syar'i."
+                  >
+                    <td class="p-3">
+                      <span
+                        class="bg-gold-100 text-gold-800 font-bold px-2 py-0.5 rounded text-[10px]"
+                        >Agenda Rutin</span
+                      >
+                    </td>
+                    <td class="p-3 font-bold text-slate-900">
+                      Kajian Subuh Tematik: Membangun Ekonomi Keluarga Syar'i
+                    </td>
+                    <td class="p-3">22/09/2026</td>
+                    <td class="p-3 flex items-center gap-2">
+                      <button
+                        onclick="openEditAnnounceModal(this)"
+                        class="text-blue-600 hover:underline font-bold"
+                      >
+                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                      </button>
+                      <button
+                        onclick="deleteRow(this)"
+                        class="text-red-600 hover:underline font-bold"
+                      >
+                        <i class="fa-solid fa-trash"></i> Hapus
+                      </button>
+                    </td>
+                  </tr>
+                  <tr
+                    data-category="Laporan UPZ"
+                    data-title="Penyaluran Beasiswa Orang Tua Asuh Tahfidz Bulan Ini"
+                    data-content="Penyaluran beasiswa bagi orang tua asuh tahfidz bulan ini."
+                  >
+                    <td class="p-3">
+                      <span
+                        class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded text-[10px]"
+                        >Laporan UPZ</span
+                      >
+                    </td>
+                    <td class="p-3 font-bold text-slate-900">
+                      Penyaluran Beasiswa Orang Tua Asuh Tahfidz Bulan Ini
+                    </td>
+                    <td class="p-3">20/09/2026</td>
+                    <td class="p-3 flex items-center gap-2">
+                      <button
+                        onclick="openEditAnnounceModal(this)"
+                        class="text-blue-600 hover:underline font-bold"
+                      >
+                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                      </button>
+                      <button
+                        onclick="deleteRow(this)"
+                        class="text-red-600 hover:underline font-bold"
+                      >
+                        <i class="fa-solid fa-trash"></i> Hapus
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-jamaah" class="tab-page space-y-6 hidden">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div>
+              <h2 class="text-2xl font-bold text-slate-900">
+                Data Jamaah & Pengurus
+              </h2>
+              <p class="text-xs text-slate-500">
+                Direktori pengguna terdaftar di portal Yayasan.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <button
+                onclick="exportUsersToPdf()"
+                class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-bold px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-solid fa-file-pdf text-red-600"></i> Export PDF
+              </button>
+              <button
+                onclick="exportUsersToExcel()"
+                class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-bold px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-solid fa-file-excel text-emerald-600"></i> Export
+                Excel
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4"
+          >
+            <input
+              type="text"
+              id="user-search"
+              onkeyup="filterUsersTable()"
+              placeholder="Cari nama atau email..."
+              class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+            />
+
+            <div class="overflow-x-auto">
+              <table
+                id="table-users"
+                class="w-full text-xs text-left text-slate-600"
+              >
+                <thead
+                  class="text-[10px] uppercase bg-slate-100 text-slate-700"
+                >
+                  <tr>
+                    <th class="p-3">Nama Lengkap</th>
+                    <th class="p-3">Email</th>
+                    <th class="p-3">Role</th>
+                    <th class="p-3">Status Sesi</th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="users-table-body"
+                  class="divide-y divide-slate-100"
+                ></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-profil" class="tab-page space-y-6 hidden">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">Profil Saya</h2>
+            <p class="text-xs text-slate-500">
+              Kelola identitas dan kata sandi akun Anda.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-2xl space-y-6"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="w-16 h-16 rounded-full bg-gold-500 text-slate-950 font-black flex items-center justify-center text-2xl border-4 border-gold-300 shadow"
+              >
+                P
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-lg">
+                  H. Rahmat Hidayat
+                </h3>
+                <p class="text-xs text-slate-500">
+                  Ketua Umum Yayasan Bina Umat Sawunggaling
+                </p>
+              </div>
+            </div>
+
+            <form onsubmit="saveProfile(event)" class="space-y-4 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Nama Lengkap</label
+                >
+                <input
+                  type="text"
+                  value="H. Ir. Rahmat Hidayat, M.T."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Email Terdaftar</label
+                >
+                <input
+                  type="email"
+                  value="rahmat.hidayat@binaumat.or.id"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Nomor WhatsApp</label
+                >
+                <input
+                  type="text"
+                  value="0812-3456-7890"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+              <button
+                type="submit"
+                class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 rounded-xl transition shadow"
+              >
+                Simpan Perubahan
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal 1: Payment Proof Viewer -->
+    <div
+      id="modal-proof"
+      class="fixed inset-0 bg-slate-950/70 z-50 hidden items-center justify-center p-4 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative"
+      >
+        <button
+          onclick="closeProofModal()"
+          class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+        >
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+        <h3 class="font-bold text-slate-900 text-lg">
+          Bukti Setoran Transfer ZIS
+        </h3>
+        <div class="space-y-1 text-xs text-slate-600">
+          <p>
+            Donatur:
+            <strong id="proof-donator-name" class="text-slate-900">Nama</strong>
+          </p>
+          <p>
+            Kategori:
+            <strong id="proof-type" class="text-slate-900">Zakat</strong>
+          </p>
+          <p>
+            Nominal:
+            <strong id="proof-amount" class="text-emerald-700 font-bold"
+              >Rp 0</strong
+            >
+          </p>
+        </div>
+
+        <div class="bg-slate-100 rounded-xl p-2 border border-slate-200">
+          <img
+            src="https://placehold.co/400x300/065f46/ffffff?text=BUKTI+TRANSFER+BSI"
+            alt="Bukti Transfer"
+            class="w-full h-48 object-cover rounded-lg"
+          />
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button
+            onclick="confirmProofModal()"
+            class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-xs transition"
+          >
+            Verifikasi Pembayaran
+          </button>
+          <button
+            onclick="closeProofModal()"
+            class="bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs transition"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Edit Schedule -->
+    <div
+      id="modal-edit-schedule"
+      class="fixed inset-0 bg-slate-950/70 z-50 hidden items-center justify-center p-4 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl relative"
+      >
+        <button
+          onclick="closeEditScheduleModal()"
+          class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+        >
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+        <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+          <i class="fa-solid fa-calendar-days text-emerald-500"></i> Edit Jadwal
+          Ibadah
+        </h3>
+
+        <form onsubmit="submitScheduleEdit(event)" class="space-y-5 text-xs">
+          <div class="space-y-3 border border-slate-200 rounded-xl p-4">
+            <h4 class="font-bold text-slate-800">Jadwal Khatib Jumat</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Minggu 1 - Tanggal</label
+                >
+                <input
+                  type="text"
+                  id="edit-khatib-1-date"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Minggu 1 - Nama Khatib</label
+                >
+                <input
+                  type="text"
+                  id="edit-khatib-1-name"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Minggu 1 - Judul Khutbah</label
+                >
+                <input
+                  type="text"
+                  id="edit-khatib-1-title"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Minggu 2 - Tanggal</label
+                >
+                <input
+                  type="text"
+                  id="edit-khatib-2-date"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Minggu 2 - Nama Khatib</label
+                >
+                <input
+                  type="text"
+                  id="edit-khatib-2-name"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Minggu 2 - Judul Khutbah</label
+                >
+                <input
+                  type="text"
+                  id="edit-khatib-2-title"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3 border border-slate-200 rounded-xl p-4">
+            <h4 class="font-bold text-slate-800">Kalender Kajian Rutin</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Kajian 1 - Hari</label
+                >
+                <input
+                  type="text"
+                  id="edit-kajian-1-day"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Kajian 1 - Judul</label
+                >
+                <input
+                  type="text"
+                  id="edit-kajian-1-title"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Kajian 1 - Pemateri</label
+                >
+                <input
+                  type="text"
+                  id="edit-kajian-1-speaker"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Kajian 2 - Hari</label
+                >
+                <input
+                  type="text"
+                  id="edit-kajian-2-day"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Kajian 2 - Judul</label
+                >
+                <input
+                  type="text"
+                  id="edit-kajian-2-title"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1"
+                  >Kajian 2 - Pemateri</label
+                >
+                <input
+                  type="text"
+                  id="edit-kajian-2-speaker"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300"
+                />
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-xs transition"
+          >
+            Simpan Jadwal Baru
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 2: Add Announcement -->
+    <div
+      id="modal-add-announcement"
+      class="fixed inset-0 bg-slate-950/70 z-50 hidden items-center justify-center p-4 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative"
+      >
+        <button
+          onclick="closeAddAnnounceModal()"
+          class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+        >
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+        <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+          <i class="fa-solid fa-bullhorn text-amber-500"></i> Terbitkan
+          Pengumuman Baru
+        </h3>
+
+        <form onsubmit="submitNewAnnouncement(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Kategori</label>
+            <select
+              id="new-ann-cat"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300"
+            >
+              <option value="Agenda Rutin">Agenda Rutin</option>
+              <option value="Laporan UPZ">Laporan UPZ</option>
+              <option value="Program P2K">Program P2K</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1"
+              >Judul Pengumuman</label
+            >
+            <input
+              type="text"
+              id="new-ann-title"
+              required
+              placeholder="Tuliskan judul ringkas..."
+              class="w-full px-3 py-2 rounded-xl border border-slate-300"
+            />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1"
+              >Rincian Informasi</label
+            >
+            <textarea
+              id="new-ann-content"
+              required
+              rows="4"
+              placeholder="Isi pengumuman..."
+              class="w-full px-3 py-2 rounded-xl border border-slate-300"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-xs transition"
+          >
+            Publikasikan Pengumuman
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 2b: Edit Announcement -->
+    <div
+      id="modal-edit-announcement"
+      class="fixed inset-0 bg-slate-950/70 z-50 hidden items-center justify-center p-4 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative"
+      >
+        <button
+          onclick="closeEditAnnounceModal()"
+          class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+        >
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+        <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-blue-500"></i> Edit
+          Pengumuman
+        </h3>
+
+        <form
+          onsubmit="submitEditAnnouncement(event)"
+          class="space-y-3 text-xs"
+        >
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Kategori</label>
+            <select
+              id="edit-ann-cat"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300"
+            >
+              <option value="Agenda Rutin">Agenda Rutin</option>
+              <option value="Laporan UPZ">Laporan UPZ</option>
+              <option value="Program P2K">Program P2K</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1"
+              >Judul Pengumuman</label
+            >
+            <input
+              type="text"
+              id="edit-ann-title"
+              required
+              class="w-full px-3 py-2 rounded-xl border border-slate-300"
+            />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1"
+              >Rincian Informasi</label
+            >
+            <textarea
+              id="edit-ann-content"
+              required
+              rows="4"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs transition"
+          >
+            Simpan Perubahan
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 3: Add Manual Transaction -->
+    <div
+      id="modal-manual-trans"
+      class="fixed inset-0 bg-slate-950/70 z-50 hidden items-center justify-center p-4 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative"
+      >
+        <button
+          onclick="closeManualTransModal()"
+          class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+        >
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+        <h3 class="font-bold text-slate-900 text-lg">
+          Input Transaksi Setoran Manual
+        </h3>
+
+        <form onsubmit="submitManualTrans(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1"
+              >Nama Donatur</label
+            >
+            <input
+              type="text"
+              id="man-donator"
+              required
+              placeholder="Contoh: H. Ahmad"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300"
+            />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Jenis ZIS</label>
+            <select
+              id="man-type"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300"
+            >
+              <option value="Zakat Penghasilan">Zakat Penghasilan</option>
+              <option value="Zakat Maal">Zakat Maal</option>
+              <option value="Infaq General">Infaq General</option>
+              <option value="Infaq TPQ">Infaq Pembangunan TPQ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1"
+              >Nominal (Rp)</label
+            >
+            <input
+              type="number"
+              id="man-amount"
+              required
+              placeholder="1000000"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-xs transition"
+          >
+            Simpan Setoran
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification Popup -->
+    <div
+      id="toast"
+      class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-2xl z-50 hidden transition items-center gap-2 border border-slate-700"
+    >
+      <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+      <span id="toast-message">Notifikasi</span>
+    </div>
+
+    <script>
+      let currentRole = "pengurus";
+      const ANNOUNCEMENT_STORAGE_KEY = "yayasan_announcement_list";
+      const SCHEDULE_STORAGE_KEY = "yayasan_schedule_data";
+
+      function getDefaultSchedule() {
+        return {
+          khatib: [
+            {
+              week: "Minggu 1",
+              date: "Jumat, 2 Oktober 2026",
+              name: "Ust. H. Mahfudz Solihin, Lc.",
+              title: "Menjaga Keikhlasan dalam Beramal Sosial",
+            },
+            {
+              week: "Minggu 2",
+              date: "Jumat, 9 Oktober 2026",
+              name: "Ust. Dr. M. Arifin, M.A.",
+              title: "Adab Islami dalam Bermasyarakat",
+            },
+          ],
+          kajian: [
+            {
+              day: "Senin Ba'da Isya",
+              title: "Kajian Tafsir Al-Qur'an (Juz 'Amma)",
+              speaker: "KH. Drs. Abdullah Fatoni, M.Ag.",
+            },
+            {
+              day: "Rabu Ba'da Subuh",
+              title: "Kajian Hadits Riyadhus Shalihin",
+              speaker: "Ust. M. Ridwan, S.Pd.I.",
+            },
+          ],
+        };
+      }
+
+      function getStoredSchedule() {
+        const saved = localStorage.getItem(SCHEDULE_STORAGE_KEY);
+
+        if (!saved) {
+          localStorage.setItem(
+            SCHEDULE_STORAGE_KEY,
+            JSON.stringify(getDefaultSchedule()),
+          );
+          return getDefaultSchedule();
+        }
+
+        try {
+          const parsed = JSON.parse(saved);
+          if (!parsed || !parsed.khatib || !parsed.kajian) {
+            localStorage.setItem(
+              SCHEDULE_STORAGE_KEY,
+              JSON.stringify(getDefaultSchedule()),
+            );
+            return getDefaultSchedule();
+          }
+          return parsed;
+        } catch (error) {
+          localStorage.setItem(
+            SCHEDULE_STORAGE_KEY,
+            JSON.stringify(getDefaultSchedule()),
+          );
+          return getDefaultSchedule();
+        }
+      }
+
+      function saveStoredSchedule(data) {
+        localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(data));
+      }
+
+      function renderScheduleDashboard() {
+        const khatibList = document.getElementById("dashboard-khatib-list");
+        const kajianList = document.getElementById("dashboard-kajian-list");
+        const schedule = getStoredSchedule();
+
+        if (khatibList) {
+          khatibList.innerHTML = schedule.khatib
+            .map(
+              (item, index) => `
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex justify-between items-center gap-2">
+                  <div>
+                    <span class="font-bold ${index === 0 ? "text-emerald-800" : "text-slate-500"}">${item.date}</span>
+                    <p class="font-bold text-slate-900 text-sm">${item.name}</p>
+                    <p class="text-slate-500 mt-1">${item.title}</p>
+                  </div>
+                  <span class="text-[10px] ${index === 0 ? "bg-emerald-700 text-white" : "bg-slate-200 text-slate-700"} font-bold px-2 py-0.5 rounded">${item.week}</span>
+                </div>
+              `,
+            )
+            .join("");
+        }
+
+        if (kajianList) {
+          kajianList.innerHTML = schedule.kajian
+            .map(
+              (item, index) => `
+                <div class="p-3 ${index === 0 ? "bg-emerald-50 border border-emerald-200" : "bg-slate-50 border border-slate-200"} rounded-xl">
+                  <span class="text-[10px] font-bold ${index === 0 ? "text-emerald-800" : "text-slate-500"} uppercase">${item.day}</span>
+                  <h4 class="font-bold text-slate-900">${item.title}</h4>
+                  <p class="text-slate-500">Pemateri: ${item.speaker}</p>
+                </div>
+              `,
+            )
+            .join("");
+        }
+      }
+
+      function openEditScheduleModal() {
+        const schedule = getStoredSchedule();
+        document.getElementById("edit-khatib-1-date").value =
+          schedule.khatib[0].date;
+        document.getElementById("edit-khatib-1-name").value =
+          schedule.khatib[0].name;
+        document.getElementById("edit-khatib-1-title").value =
+          schedule.khatib[0].title;
+        document.getElementById("edit-khatib-2-date").value =
+          schedule.khatib[1].date;
+        document.getElementById("edit-khatib-2-name").value =
+          schedule.khatib[1].name;
+        document.getElementById("edit-khatib-2-title").value =
+          schedule.khatib[1].title;
+        document.getElementById("edit-kajian-1-day").value =
+          schedule.kajian[0].day;
+        document.getElementById("edit-kajian-1-title").value =
+          schedule.kajian[0].title;
+        document.getElementById("edit-kajian-1-speaker").value =
+          schedule.kajian[0].speaker;
+        document.getElementById("edit-kajian-2-day").value =
+          schedule.kajian[1].day;
+        document.getElementById("edit-kajian-2-title").value =
+          schedule.kajian[1].title;
+        document.getElementById("edit-kajian-2-speaker").value =
+          schedule.kajian[1].speaker;
+
+        const modal = document.getElementById("modal-edit-schedule");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeEditScheduleModal() {
+        const modal = document.getElementById("modal-edit-schedule");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function submitScheduleEdit(e) {
+        e.preventDefault();
+
+        const schedule = {
+          khatib: [
+            {
+              week: "Minggu 1",
+              date: document.getElementById("edit-khatib-1-date").value.trim(),
+              name: document.getElementById("edit-khatib-1-name").value.trim(),
+              title: document
+                .getElementById("edit-khatib-1-title")
+                .value.trim(),
+            },
+            {
+              week: "Minggu 2",
+              date: document.getElementById("edit-khatib-2-date").value.trim(),
+              name: document.getElementById("edit-khatib-2-name").value.trim(),
+              title: document
+                .getElementById("edit-khatib-2-title")
+                .value.trim(),
+            },
+          ],
+          kajian: [
+            {
+              day: document.getElementById("edit-kajian-1-day").value.trim(),
+              title: document
+                .getElementById("edit-kajian-1-title")
+                .value.trim(),
+              speaker: document
+                .getElementById("edit-kajian-1-speaker")
+                .value.trim(),
+            },
+            {
+              day: document.getElementById("edit-kajian-2-day").value.trim(),
+              title: document
+                .getElementById("edit-kajian-2-title")
+                .value.trim(),
+              speaker: document
+                .getElementById("edit-kajian-2-speaker")
+                .value.trim(),
+            },
+          ],
+        };
+
+        saveStoredSchedule(schedule);
+        renderScheduleDashboard();
+        closeEditScheduleModal();
+        showToast("Jadwal ibadah berhasil diperbarui.");
+      }
+
+      function getDefaultAnnouncements() {
+        return [
+          {
+            id: "announcement-default-1",
+            category: "Agenda Rutin",
+            title: "Kajian Subuh Tematik: Membangun Ekonomi Keluarga Syar'i",
+            content:
+              "Kajian subuh tematik membahas membangun ekonomi keluarga syar'i.",
+            date: "22/09/2026",
+          },
+          {
+            id: "announcement-default-2",
+            category: "Laporan UPZ",
+            title: "Penyaluran Beasiswa Orang Tua Asuh Tahfidz Bulan Ini",
+            content:
+              "Penyaluran beasiswa bagi orang tua asuh tahfidz bulan ini.",
+            date: "20/09/2026",
+          },
+        ];
+      }
+
+      function getStoredAnnouncements() {
+        const saved = localStorage.getItem(ANNOUNCEMENT_STORAGE_KEY);
+
+        if (!saved) {
+          localStorage.setItem(
+            ANNOUNCEMENT_STORAGE_KEY,
+            JSON.stringify(getDefaultAnnouncements()),
+          );
+          return getDefaultAnnouncements();
+        }
+
+        try {
+          const parsed = JSON.parse(saved);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            localStorage.setItem(
+              ANNOUNCEMENT_STORAGE_KEY,
+              JSON.stringify(getDefaultAnnouncements()),
+            );
+            return getDefaultAnnouncements();
+          }
+          return parsed;
+        } catch (error) {
+          localStorage.setItem(
+            ANNOUNCEMENT_STORAGE_KEY,
+            JSON.stringify(getDefaultAnnouncements()),
+          );
+          return getDefaultAnnouncements();
+        }
+      }
+
+      function saveAnnouncementsToStorage(items) {
+        localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(items));
+      }
+
+      function getCategoryBadgeClass(category) {
+        if (category === "Agenda Rutin") return "bg-gold-100 text-gold-800";
+        if (category === "Laporan UPZ")
+          return "bg-emerald-100 text-emerald-800";
+        return "bg-sky-100 text-sky-800";
+      }
+
+      function renderAnnouncementTable() {
+        const tbody = document.getElementById("announcement-table-body");
+        if (!tbody) return;
+
+        const items = getStoredAnnouncements();
+        tbody.innerHTML = items
+          .map(
+            (item) => `
+              <tr data-id="${item.id}" data-category="${item.category}" data-title="${item.title}" data-content="${item.content}">
+                <td class="p-3">
+                  <span class="${getCategoryBadgeClass(item.category)} font-bold px-2 py-0.5 rounded text-[10px]">${item.category}</span>
+                </td>
+                <td class="p-3 font-bold text-slate-900">${item.title}</td>
+                <td class="p-3">${item.date || "Hari Ini"}</td>
+                <td class="p-3 flex items-center gap-2">
+                  <button onclick="openEditAnnounceModal(this)" class="text-blue-600 hover:underline font-bold"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                  <button onclick="deleteRow(this)" class="text-red-600 hover:underline font-bold"><i class="fa-solid fa-trash"></i> Hapus</button>
+                </td>
+              </tr>
+            `,
+          )
+          .join("");
+      }
+
+      window.addEventListener("DOMContentLoaded", async () => {
+        renderScheduleDashboard();
+        renderAnnouncementTable();
+        await refreshUserDirectoryFromServer();
+        renderUserDirectory();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetTab =
+          urlParams.get("tab") ||
+          localStorage.getItem("dashboardTargetTab") ||
+          "overview";
+
+        if (targetTab) switchTab(targetTab);
+        localStorage.removeItem("dashboardTargetTab");
+
+        // Check for logged-in user in session
+        const savedSession =
+          localStorage.getItem("currentUser") ||
+          sessionStorage.getItem("currentUser");
+        if (savedSession) {
+          try {
+            const user = JSON.parse(savedSession);
+            document.getElementById("dash-user-name").innerText =
+              user.name || "User";
+            document.getElementById("dash-avatar").innerText = (
+              user.name || "U"
+            )
+              .charAt(0)
+              .toUpperCase();
+            if (user.role) switchRole(user.role);
+          } catch (e) {}
+        }
+      });
+
+      function toggleSidebar() {
+        const drawer = document.getElementById("sidebar-drawer");
+        drawer.classList.toggle("-translate-x-full");
+      }
+
+      async function switchTab(tabId) {
+        document
+          .querySelectorAll(".tab-page")
+          .forEach((el) => el.classList.add("hidden"));
+        document.getElementById(`sec-${tabId}`).classList.remove("hidden");
+
+        document
+          .querySelectorAll(".sidebar-item")
+          .forEach((btn) => btn.classList.remove("active"));
+        const activeBtn = document.getElementById(`nav-${tabId}`);
+        if (activeBtn) activeBtn.classList.add("active");
+
+        if (tabId === "jamaah") {
+          await refreshUserDirectoryFromServer();
+        }
+
+        // Close mobile sidebar after click
+        if (window.innerWidth < 1024) {
+          document
+            .getElementById("sidebar-drawer")
+            .classList.add("-translate-x-full");
+        }
+      }
+
+      function switchRole(role) {
+        currentRole = role;
+        const btnPengurus = document.getElementById("role-btn-pengurus");
+        const btnJamaah = document.getElementById("role-btn-jamaah");
+        const badge = document.getElementById("dash-role-badge");
+
+        if (role === "pengurus") {
+          btnPengurus.className =
+            "px-2.5 py-1 rounded-lg bg-gold-500 text-slate-950 font-bold shadow transition";
+          btnJamaah.className =
+            "px-2.5 py-1 rounded-lg text-emerald-200 hover:text-white transition";
+          badge.innerText = "PENGURUS YAYASAN";
+
+          document
+            .querySelectorAll(".pengurus-only")
+            .forEach((el) => el.classList.remove("hidden"));
+          showToast("Beralih ke Tampilan Pengurus (Full Access)");
+        } else {
+          btnJamaah.className =
+            "px-2.5 py-1 rounded-lg bg-gold-500 text-slate-950 font-bold shadow transition";
+          btnPengurus.className =
+            "px-2.5 py-1 rounded-lg text-emerald-200 hover:text-white transition";
+          badge.innerText = "JAMAAH";
+
+          document
+            .querySelectorAll(".pengurus-only")
+            .forEach((el) => el.classList.add("hidden"));
+          showToast("Beralih ke Tampilan Jamaah");
+        }
+      }
+
+      // Proof Modal
+      function openProofModal(donator, type, amount) {
+        document.getElementById("proof-donator-name").innerText = donator;
+        document.getElementById("proof-type").innerText = type;
+        document.getElementById("proof-amount").innerText = amount;
+
+        const modal = document.getElementById("modal-proof");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeProofModal() {
+        const modal = document.getElementById("modal-proof");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function confirmProofModal() {
+        closeProofModal();
+        showToast("Setoran ZIS berhasil diverifikasi!");
+      }
+
+      function approveDeposit(btn) {
+        const row = btn.closest("tr");
+        btn.parentElement.innerHTML =
+          '<span class="text-slate-400 text-[10px] italic">Verified</span>';
+        const statusBadge = row.querySelector("td span");
+        if (statusBadge) {
+          statusBadge.className =
+            "bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full";
+          statusBadge.innerText = "Selesai";
+        }
+        showToast("Setoran berhasil diverifikasi!");
+      }
+
+      // Manual Transaction Modal
+      function openManualTransModal() {
+        const modal = document.getElementById("modal-manual-trans");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeManualTransModal() {
+        const modal = document.getElementById("modal-manual-trans");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function submitManualTrans(e) {
+        e.preventDefault();
+        const donator = document.getElementById("man-donator").value;
+        const type = document.getElementById("man-type").value;
+        const amount = document.getElementById("man-amount").value;
+        const transId = `${Math.floor(1000 + Math.random() * 9000)}`;
+        const tglStr = new Date().toLocaleDateString("id-ID");
+
+        const tbody = document.querySelector("#table-zis tbody");
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50";
+        tr.innerHTML = `
+                <td class="p-3 font-mono font-bold text-slate-500">#ZIS-${transId}</td>
+                <td class="p-3">${tglStr}</td>
+                <td class="p-3 font-bold text-slate-900">${donator}</td>
+                <td class="p-3">${type}</td>
+                <td class="p-3">Tunai</td>
+                <td class="p-3 font-extrabold text-emerald-700">Rp ${Number(amount).toLocaleString("id-ID")}</td>
+                <td class="p-3"><span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Selesai</span></td>
+                <td class="p-3 flex items-center gap-1.5 flex-wrap">
+                  <span class="text-slate-400 text-[10px] italic">Verified</span>
+                  <button
+                    onclick="exportSingleReceiptPdf('${transId}', '${donator.replace(/'/g, "\\'")}', '${type}', 'Tunai', 'Rp ${Number(amount).toLocaleString("id-ID")}', '${tglStr}')"
+                    class="bg-slate-100 hover:bg-emerald-50 text-emerald-800 border border-slate-300 font-bold px-2 py-1 rounded-lg text-[10px] transition flex items-center gap-1"
+                    title="Cetak Kwitansi Resmi PDF"
+                  >
+                    <i class="fa-solid fa-receipt text-emerald-600"></i> Kwitansi
+                  </button>
+                </td>
+            `;
+        tbody.prepend(tr);
+
+        closeManualTransModal();
+        showToast("Transaksi manual berhasil ditambahkan!");
+      }
+
+      // Announcement Modal
+      function openAddAnnounceModal() {
+        const modal = document.getElementById("modal-add-announcement");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeAddAnnounceModal() {
+        const modal = document.getElementById("modal-add-announcement");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function openEditAnnounceModal(button) {
+        const row = button.closest("tr");
+        const modal = document.getElementById("modal-edit-announcement");
+        const titleInput = document.getElementById("edit-ann-title");
+        const categoryInput = document.getElementById("edit-ann-cat");
+        const contentInput = document.getElementById("edit-ann-content");
+
+        categoryInput.value = row.dataset.category || "Agenda Rutin";
+        titleInput.value = row.dataset.title || row.cells[1].innerText.trim();
+        contentInput.value = row.dataset.content || "";
+        modal._editId = row.dataset.id;
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeEditAnnounceModal() {
+        const modal = document.getElementById("modal-edit-announcement");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function submitNewAnnouncement(e) {
+        e.preventDefault();
+        const cat = document.getElementById("new-ann-cat").value;
+        const title = document.getElementById("new-ann-title").value.trim();
+        const content = document.getElementById("new-ann-content").value.trim();
+
+        if (!title || !content) {
+          showToast("Judul dan rincian pengumuman harus diisi.", "error");
+          return;
+        }
+
+        const items = getStoredAnnouncements();
+        const newItem = {
+          id: `announcement-${Date.now()}`,
+          category: cat,
+          title,
+          content,
+          date: new Date().toLocaleDateString("id-ID"),
+        };
+
+        saveAnnouncementsToStorage([newItem, ...items]);
+        renderAnnouncementTable();
+
+        closeAddAnnounceModal();
+        showToast("Pengumuman baru berhasil dipublikasikan!");
+      }
+
+      function submitEditAnnouncement(e) {
+        e.preventDefault();
+        const modal = document.getElementById("modal-edit-announcement");
+        const editId = modal._editId;
+
+        if (!editId) {
+          showToast("Baris pengumuman tidak ditemukan.", "error");
+          return;
+        }
+
+        const cat = document.getElementById("edit-ann-cat").value;
+        const title = document.getElementById("edit-ann-title").value.trim();
+        const content = document
+          .getElementById("edit-ann-content")
+          .value.trim();
+
+        if (!title || !content) {
+          showToast("Judul dan rincian pengumuman harus diisi.", "error");
+          return;
+        }
+
+        const items = getStoredAnnouncements();
+        const updatedItems = items.map((item) =>
+          item.id === editId
+            ? {
+                ...item,
+                category: cat,
+                title,
+                content,
+              }
+            : item,
+        );
+
+        saveAnnouncementsToStorage(updatedItems);
+        renderAnnouncementTable();
+
+        closeEditAnnounceModal();
+        showToast("Pengumuman berhasil diperbarui.");
+      }
+
+      function deleteRow(btn) {
+        const row = btn.closest("tr");
+        const id = row?.dataset.id;
+
+        if (!id) return;
+
+        if (confirm("Hapus pengumuman ini?")) {
+          const items = getStoredAnnouncements().filter(
+            (item) => item.id !== id,
+          );
+          saveAnnouncementsToStorage(items);
+          renderAnnouncementTable();
+          showToast("Pengumuman berhasil dihapus.");
+        }
+      }
+
+      function advanceP2KStep() {
+        const step3 = document.getElementById("p2k-step-3");
+        const step4 = document.getElementById("p2k-step-4");
+
+        step3.className =
+          "bg-emerald-700 text-white p-3 rounded-xl text-center";
+        step3.innerHTML = `
+                <span class="text-[10px] text-gold-300 font-bold block">TAHAP 3</span>
+                <span class="text-xs font-bold">Pemandikan & Kafan</span>
+                <i class="fa-solid fa-circle-check text-xs text-gold-300 block mt-1"></i>
+            `;
+
+        step4.className =
+          "bg-amber-500 text-slate-950 p-3 rounded-xl text-center font-bold";
+        step4.innerHTML = `
+                <span class="text-[10px] text-slate-900 font-bold block">TAHAP 4</span>
+                <span class="text-xs">Pengantaran & Pemakaman</span>
+                <i class="fa-solid fa-truck-moving text-xs block mt-1"></i>
+            `;
+
+        showToast("Status Layanan P2K Diperbarui ke Tahap Pemakaman!");
+      }
+
+      function filterZisTable() {
+        const search = document
+          .getElementById("zis-search")
+          .value.toLowerCase();
+        const filterStatus = document.getElementById("zis-filter-status").value;
+        const rows = document.querySelectorAll("#table-zis tbody tr");
+
+        rows.forEach((row) => {
+          const text = row.innerText.toLowerCase();
+          const matchesSearch = text.includes(search);
+          const matchesStatus =
+            filterStatus === "ALL" || text.includes(filterStatus.toLowerCase());
+
+          if (matchesSearch && matchesStatus) {
+            row.style.display = "";
+          } else {
+            row.style.display = "none";
+          }
+        });
+      }
+
+      function getUserDirectory() {
+        return [];
+      }
+
+      async function refreshUserDirectoryFromServer() {
+        try {
+          const response = await fetch("./api_login.php?action=users", {
+            method: "GET",
+          });
+
+          if (!response.ok) throw new Error("Server tidak merespons");
+
+          const result = await response.json();
+          if (!result.status || !Array.isArray(result.users)) {
+            const tbody = document.getElementById("users-table-body");
+            if (tbody) {
+              tbody.innerHTML = `
+                <tr>
+                  <td colspan="4" class="p-6 text-center text-sm text-slate-500">
+                    Belum ada data pengguna terdaftar.
+                  </td>
+                </tr>
+              `;
+            }
+            return [];
+          }
+
+          const serverUsers = result.users.map((user) => ({
+            name: user.nama,
+            email: user.email,
+            role: user.role || "jamaah",
+            status: "Offline",
+          }));
+
+          const tbody = document.getElementById("users-table-body");
+          if (!tbody) return serverUsers;
+
+          if (serverUsers.length === 0) {
+            tbody.innerHTML = `
+              <tr>
+                <td colspan="4" class="p-6 text-center text-sm text-slate-500">
+                  Belum ada data pengguna terdaftar.
+                </td>
+              </tr>
+            `;
+            return serverUsers;
+          }
+
+          tbody.innerHTML = serverUsers
+            .map((user) => {
+              const roleText = (user.role || "jamaah").toUpperCase();
+              const badgeClass =
+                user.role === "pengurus"
+                  ? "bg-gold-500 text-slate-950"
+                  : "bg-emerald-100 text-emerald-800";
+              const statusClass = "text-slate-400 font-semibold";
+
+              return `
+                <tr>
+                  <td class="p-3 font-bold text-slate-900">${user.name || "-"}</td>
+                  <td class="p-3">${user.email}</td>
+                  <td class="p-3">
+                    <span class="${badgeClass} font-bold px-2 py-0.5 rounded text-[10px]">${roleText}</span>
+                  </td>
+                  <td class="p-3">
+                    <span class="${statusClass}">Offline</span>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("");
+
+          return serverUsers;
+        } catch (error) {
+          const tbody = document.getElementById("users-table-body");
+          if (tbody) {
+            tbody.innerHTML = `
+              <tr>
+                <td colspan="4" class="p-6 text-center text-sm text-slate-500">
+                  Gagal memuat data pengguna.
+                </td>
+              </tr>
+            `;
+          }
+          return [];
+        }
+      }
+
+      function renderUserDirectory() {
+        const tbody = document.getElementById("users-table-body");
+        if (!tbody) return;
+
+        const users = getUserDirectory();
+
+        tbody.innerHTML = users
+          .map((user) => {
+            const roleText = (user.role || "jamaah").toUpperCase();
+            const badgeClass =
+              user.role === "pengurus"
+                ? "bg-gold-500 text-slate-950"
+                : "bg-emerald-100 text-emerald-800";
+            const statusText = user.status || "Offline";
+            const statusClass =
+              user.status === "Online" || statusText === "Online"
+                ? "text-emerald-600 font-bold"
+                : "text-slate-400 font-semibold";
+
+            return `
+              <tr>
+                <td class="p-3 font-bold text-slate-900">${user.name || user.nama || "-"}</td>
+                <td class="p-3">${user.email}</td>
+                <td class="p-3">
+                  <span class="${badgeClass} font-bold px-2 py-0.5 rounded text-[10px]">${roleText}</span>
+                </td>
+                <td class="p-3">
+                  <span class="${statusClass}">
+                    ${
+                      user.status === "Online" || statusText === "Online"
+                        ? '<i class="fa-solid fa-circle text-[8px]"></i> Online'
+                        : "Offline"
+                    }
+                  </span>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      window.addEventListener("storage", (event) => {
+        if (event.key === "users" || event.key === "registeredUsers") {
+          renderUserDirectory();
+        }
+      });
+
+      function filterUsersTable() {
+        const search = document
+          .getElementById("user-search")
+          .value.toLowerCase();
+        const rows = document.querySelectorAll("#table-users tbody tr");
+
+        rows.forEach((row) => {
+          const text = row.innerText.toLowerCase();
+          row.style.display = text.includes(search) ? "" : "none";
+        });
+      }
+
+      function exportReport(type) {
+        if (type === "PDF" || type === "pdf") {
+          exportZisToPdf();
+        } else if (type === "Excel" || type === "excel") {
+          exportZisToExcel();
+        } else {
+          showToast(`Mengunduh Rekapitulasi Laporan (${type})...`);
+        }
+      }
+
+      function saveProfile(e) {
+        e.preventDefault();
+        showToast("Profil berhasil diperbarui!");
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toast-message");
+        toastMessage.innerText = msg;
+
+        toast.classList.remove("hidden");
+        toast.classList.add("flex");
+
+        setTimeout(() => {
+          toast.classList.add("hidden");
+          toast.classList.remove("flex");
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

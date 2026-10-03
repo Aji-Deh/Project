@@ -1,0 +1,3869 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yayasan Bina Umat Sawunggaling - Official Website</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Logo Yayasan.png" />
+    <link rel="apple-touch-icon" href="Logo Yayasan.png" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              emerald: {
+                850: "#064e3b",
+                950: "#022c22",
+              },
+              gold: {
+                400: "#facc15",
+                500: "#eab308",
+                600: "#ca8a04",
+                700: "#a16207",
+              },
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "Inter", "sans-serif"],
+              arabic: ["Amiri", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- jsPDF, AutoTable & SheetJS (Excel) Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Export Engine Helper -->
+    <script src="export_engine.js"></script>
+
+    <style>
+      .bg-islamic-pattern {
+        background-color: #065f46;
+        background-image:
+          radial-gradient(#d97706 0.75px, transparent 0.75px),
+          radial-gradient(#d97706 0.75px, #065f46 0.75px);
+        background-size: 30px 30px;
+        background-position:
+          0 0,
+          15px 15px;
+      }
+      .pattern-overlay {
+        background: linear-gradient(
+          135deg,
+          rgba(6, 95, 70, 0.95) 0%,
+          rgba(2, 44, 34, 0.98) 100%
+        );
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+      }
+      .tab-btn.active {
+        color: #065f46;
+        background-color: #ecfdf5;
+        border-bottom: 3px solid #059669;
+        font-weight: 700;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #10b981;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #059669;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-500 selection:text-white flex flex-col min-h-screen"
+  >
+    <!-- Top Bar Info -->
+    <div
+      class="bg-emerald-950 text-emerald-100 text-xs sm:text-sm py-2 px-4 border-b border-emerald-800"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2"
+      >
+        <div
+          class="flex items-center gap-4 flex-wrap justify-center sm:justify-start"
+        >
+          <span class="flex items-center gap-1.5"
+            ><i class="fa-solid fa-phone text-gold-400"></i> (031)
+            829-1234</span
+          >
+          <span class="flex items-center gap-1.5"
+            ><i class="fa-brands fa-whatsapp text-green-400"></i>
+            0812-3456-7890</span
+          >
+          <span class="hidden md:flex items-center gap-1.5"
+            ><i class="fa-solid fa-envelope text-gold-400"></i>
+            info@binaumat-sawunggaling.or.id</span
+          >
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="font-arabic text-gold-400 text-sm"
+            >بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span
+          >
+          <span
+            class="text-xs bg-emerald-800 px-2 py-0.5 rounded-full text-emerald-200"
+            >Terakreditasi A</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header Identity -->
+    <header
+      class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-40"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+      >
+        <!-- Logo & Organization Name -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 relative group">
+            <img
+              src="Logo Yayasan.png"
+              alt="Logo Yayasan Bina Umat Sawunggaling"
+              class="w-full h-full object-contain drop-shadow-md transition-transform hover:scale-105 duration-300"
+            />
+          </div>
+          <div>
+            <h1
+              class="text-xl sm:text-2xl font-extrabold text-emerald-900 leading-tight tracking-tight"
+            >
+              YAYASAN BINA UMAT SAWUNGGALING
+            </h1>
+            <p
+              class="text-xs sm:text-sm text-slate-600 flex items-center gap-1 mt-0.5 cursor-pointer hover:text-emerald-700 transition group"
+              onclick="openMapModal()"
+              title="Klik untuk melihat peta lokasi Yayasan"
+            >
+              <i
+                class="fa-solid fa-location-dot text-emerald-600 group-hover:text-emerald-700 flex-shrink-0"
+              ></i>
+              <span class="group-hover:underline"
+                >Jl. Sawunggaling No. 45, Wonokromo, Kota Pekalongan, Jawa
+                Tengah 51173</span
+              >
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Action CTA -->
+        <div class="hidden lg:flex items-center gap-3">
+          <a
+            href="login.html"
+            id="header-auth-btn"
+            class="bg-emerald-800 hover:bg-emerald-700 text-emerald-100 hover:text-white font-bold px-3.5 py-2.5 rounded-xl border border-emerald-700 transition flex items-center gap-2 text-sm shadow-sm"
+            title="Masuk ke Panel Pengurus & Jamaah"
+          >
+            <i class="fa-solid fa-user-shield text-gold-400"></i>
+            <span id="header-auth-text">Portal Masuk</span>
+          </a>
+          <button
+            onclick="
+              switchTab('upz');
+              document
+                .getElementById('zakat-calculator')
+                .scrollIntoView({ behavior: 'smooth' });
+            "
+            class="bg-gold-500 hover:bg-gold-600 text-slate-900 font-bold px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 text-sm"
+          >
+            <i class="fa-solid fa-hand-holding-dollar text-slate-900"></i>
+            Bayar ZIS / Infaq
+          </button>
+          <button
+            onclick="openEmergencyModal()"
+            class="bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 text-sm"
+          >
+            <i class="fa-solid fa-truck-medical"></i>
+            P2K 24 Jam
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <nav class="bg-slate-100 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+          <!-- Mobile Menu Button -->
+          <button
+            onclick="toggleMobileMenu()"
+            class="md:hidden py-3 text-slate-700 hover:text-emerald-800 font-medium flex items-center gap-2 focus:outline-none"
+          >
+            <i class="fa-solid fa-bars text-lg"></i>
+            <span>Menu Navigasi</span>
+          </button>
+
+          <!-- Desktop Tabs Nav -->
+          <div
+            id="desktop-nav"
+            class="hidden md:flex items-center gap-1 overflow-x-auto w-full text-sm font-medium"
+          >
+            <button
+              onclick="switchTab('beranda')"
+              id="tab-btn-beranda"
+              class="tab-btn active px-5 py-3.5 transition flex items-center gap-2 whitespace-nowrap"
+            >
+              <i class="fa-solid fa-house"></i> Beranda
+            </button>
+            <button
+              onclick="switchTab('organisasi')"
+              id="tab-btn-organisasi"
+              class="tab-btn px-5 py-3.5 text-slate-600 hover:text-emerald-700 transition flex items-center gap-2 whitespace-nowrap"
+            >
+              <i class="fa-solid fa-sitemap"></i> Organisasi
+            </button>
+            <button
+              onclick="switchTab('upz')"
+              id="tab-btn-upz"
+              class="tab-btn px-5 py-3.5 text-slate-600 hover:text-emerald-700 transition flex items-center gap-2 whitespace-nowrap"
+            >
+              <i class="fa-solid fa-calculator"></i> UPZ (Zakat & Infaq)
+            </button>
+            <button
+              onclick="switchTab('p2k')"
+              id="tab-btn-p2k"
+              class="tab-btn px-5 py-3.5 text-slate-600 hover:text-emerald-700 transition flex items-center gap-2 whitespace-nowrap"
+            >
+              <i class="fa-solid fa-hands-holding-child"></i> P2K
+            </button>
+            <button
+              onclick="switchTab('takmir')"
+              id="tab-btn-takmir"
+              class="tab-btn px-5 py-3.5 text-slate-600 hover:text-emerald-700 transition flex items-center gap-2 whitespace-nowrap"
+            >
+              <i class="fa-solid fa-kaaba"></i> Takmir Masjid
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div
+          id="mobile-menu"
+          class="hidden md:hidden pb-4 pt-2 border-t border-slate-200"
+        >
+          <div class="flex flex-col gap-1 text-sm">
+            <button
+              onclick="
+                switchTab('beranda');
+                toggleMobileMenu();
+              "
+              class="px-4 py-2.5 text-left rounded-lg hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-3"
+            >
+              <i class="fa-solid fa-house w-5 text-emerald-600"></i> Beranda
+            </button>
+            <button
+              onclick="
+                switchTab('organisasi');
+                toggleMobileMenu();
+              "
+              class="px-4 py-2.5 text-left rounded-lg hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-3"
+            >
+              <i class="fa-solid fa-sitemap w-5 text-emerald-600"></i>
+              Organisasi
+            </button>
+            <button
+              onclick="
+                switchTab('upz');
+                toggleMobileMenu();
+              "
+              class="px-4 py-2.5 text-left rounded-lg hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-3"
+            >
+              <i class="fa-solid fa-calculator w-5 text-emerald-600"></i> UPZ
+              (Zakat & Infaq)
+            </button>
+            <button
+              onclick="
+                switchTab('p2k');
+                toggleMobileMenu();
+              "
+              class="px-4 py-2.5 text-left rounded-lg hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-3"
+            >
+              <i
+                class="fa-solid fa-hands-holding-child w-5 text-emerald-600"
+              ></i>
+              P2K
+            </button>
+            <button
+              onclick="
+                switchTab('takmir');
+                toggleMobileMenu();
+              "
+              class="px-4 py-2.5 text-left rounded-lg hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-3"
+            >
+              <i class="fa-solid fa-kaaba w-5 text-emerald-600"></i> Takmir
+              Masjid
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+      <!-- ========================================== -->
+      <!-- TAB 1: BERANDA                             -->
+      <!-- ========================================== -->
+      <section id="content-beranda" class="tab-content">
+        <!-- Hero Banner -->
+        <div
+          class="relative bg-emerald-900 text-white overflow-hidden bg-islamic-pattern py-16 lg:py-24"
+        >
+          <div class="absolute inset-0 pattern-overlay"></div>
+          <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div
+                  class="flex items-center justify-center lg:justify-start gap-3 flex-wrap"
+                >
+                  <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0">
+                    <img
+                      src="Logo Yayasan.png"
+                      alt="Logo Yayasan Bina Umat Sawunggaling"
+                      class="w-full h-full object-contain drop-shadow-xl"
+                    />
+                  </div>
+                  <span
+                    class="inline-flex items-center gap-2 bg-emerald-800/80 border border-emerald-600 px-3.5 py-1.5 rounded-full text-gold-400 text-xs font-semibold tracking-wide uppercase"
+                  >
+                    <i class="fa-solid fa-star text-xs"></i> Yayasan Sosial &
+                    Keagamaan Resmi
+                  </span>
+                </div>
+                <h2
+                  class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight"
+                >
+                  Membangun Umat Mandiri,
+                  <span class="text-gold-400">Berakhlak Mulia</span> & Sejahtera
+                </h2>
+                <p
+                  class="text-emerald-100 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0"
+                >
+                  Mengabdi untuk kebermaslahatan masyarakat Sawunggaling dan
+                  sekitarnya melalui penguatan dakwah Islamiah, pendidikan
+                  Al-Qur'an, pengelolaan zakat transparan, dan kepedulian
+                  sosial.
+                </p>
+                <div
+                  class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2"
+                >
+                  <button
+                    onclick="switchTab('upz')"
+                    class="bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2 text-base"
+                  >
+                    <i class="fa-solid fa-heart text-red-600"></i> Salurkan
+                    Donasi
+                  </button>
+                  <button
+                    onclick="switchTab('takmir')"
+                    class="bg-white/10 hover:bg-white/20 border border-emerald-400 text-white font-semibold px-6 py-3.5 rounded-xl transition flex items-center gap-2 text-base backdrop-blur-sm"
+                  >
+                    <i class="fa-solid fa-calendar-days"></i> Jadwal Kajian &
+                    Shalat
+                  </button>
+                </div>
+              </div>
+
+              <!-- Stats Quick Cards -->
+              <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                <div
+                  class="glass-card p-5 rounded-2xl text-slate-800 border-l-4 border-emerald-600 shadow-xl"
+                >
+                  <div class="text-emerald-700 text-3xl font-extrabold mb-1">
+                    1,250+
+                  </div>
+                  <div class="text-xs sm:text-sm font-semibold text-slate-600">
+                    Penerima Manfaat ZIS
+                  </div>
+                </div>
+                <div
+                  class="glass-card p-5 rounded-2xl text-slate-800 border-l-4 border-gold-500 shadow-xl"
+                >
+                  <div class="text-gold-600 text-3xl font-extrabold mb-1">
+                    150+
+                  </div>
+                  <div class="text-xs sm:text-sm font-semibold text-slate-600">
+                    Santri TPQ & Tahfidz
+                  </div>
+                </div>
+                <div
+                  class="glass-card p-5 rounded-2xl text-slate-800 border-l-4 border-emerald-600 shadow-xl"
+                >
+                  <div class="text-emerald-700 text-3xl font-extrabold mb-1">
+                    24/7
+                  </div>
+                  <div class="text-xs sm:text-sm font-semibold text-slate-600">
+                    Layanan P2K Jenazah
+                  </div>
+                </div>
+                <div
+                  class="glass-card p-5 rounded-2xl text-slate-800 border-l-4 border-gold-500 shadow-xl"
+                >
+                  <div class="text-gold-600 text-3xl font-extrabold mb-1">
+                    100%
+                  </div>
+                  <div class="text-xs sm:text-sm font-semibold text-slate-600">
+                    Transparansi Keuangan
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visi & Misi Section -->
+        <div class="py-16 bg-white border-b border-slate-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+              <h2 class="text-2xl sm:text-3xl font-bold text-emerald-950">
+                Visi & Misi Yayasan
+              </h2>
+              <div class="w-16 h-1 bg-gold-500 mx-auto my-3 rounded-full"></div>
+              <p class="text-slate-600 text-sm sm:text-base">
+                Pedoman utama Yayasan Bina Umat Sawunggaling dalam menjalankan
+                amanah keumatan secara amanah dan profesional.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <!-- Visi Card -->
+              <div
+                class="bg-gradient-to-br from-emerald-50 to-white p-8 rounded-2xl border border-emerald-200 shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <div
+                    class="w-12 h-12 bg-emerald-700 text-gold-400 rounded-xl flex items-center justify-center text-xl mb-4"
+                  >
+                    <i class="fa-solid fa-eye"></i>
+                  </div>
+                  <h3 class="text-xl font-bold text-emerald-900 mb-3">
+                    Visi Utama
+                  </h3>
+                  <p class="text-slate-700 text-lg italic leading-relaxed">
+                    "Menjadi Yayasan Islam terpercaya yang unggul dalam
+                    pembinaan spiritual, pendidikan Al-Qur'an, serta
+                    pemberdayaan sosial-ekonomi masyarakat yang berbasis
+                    kemasjidan pada tahun 2030."
+                  </p>
+                </div>
+              </div>
+
+              <!-- Misi Card -->
+              <div
+                class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm"
+              >
+                <div
+                  class="w-12 h-12 bg-gold-500 text-slate-900 rounded-xl flex items-center justify-center text-xl mb-4"
+                >
+                  <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">
+                  Misi Strategis
+                </h3>
+                <ul class="space-y-3 text-slate-700 text-sm sm:text-base">
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-circle-check text-emerald-600 mt-1"
+                    ></i>
+                    <span
+                      >Menyelenggarakan kegiatan dakwah dan kajian keislaman
+                      yang menyejukkan & inklusif.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-circle-check text-emerald-600 mt-1"
+                    ></i>
+                    <span
+                      >Mengelola Unit Pengumpul Zakat (UPZ) secara profesional,
+                      transparan, dan akuntabel.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-circle-check text-emerald-600 mt-1"
+                    ></i>
+                    <span
+                      >Menyediakan pelayanan sosial kemanusiaan cepat tanggap
+                      melalui badan P2K.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-circle-check text-emerald-600 mt-1"
+                    ></i>
+                    <span
+                      >Meningkatkan sarana dan prasarana kemasjidan yang nyaman
+                      serta ramah keluarga.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program Utama Cards -->
+        <div class="py-16 bg-slate-50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+              <span
+                class="text-emerald-700 font-bold text-sm uppercase tracking-wider"
+                >Layanan & Pengabdian</span
+              >
+              <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                Program Pilar Yayasan
+              </h2>
+              <div class="w-16 h-1 bg-gold-500 mx-auto my-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <!-- Card 1 -->
+              <div
+                class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition"
+              >
+                <div
+                  class="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center text-2xl mb-5"
+                >
+                  <i class="fa-solid fa-book-quran"></i>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">
+                  Dakwah & Pendidikan
+                </h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                  TPQ Bina Umat, Tahfidz Al-Qur'an anak, serta majelis taklim
+                  rutin untuk jamaah bapak dan ibu.
+                </p>
+                <button
+                  onclick="switchTab('takmir')"
+                  class="text-emerald-700 hover:text-emerald-900 font-semibold text-sm inline-flex items-center gap-1"
+                >
+                  Selengkapnya <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+
+              <!-- Card 2 -->
+              <div
+                class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition"
+              >
+                <div
+                  class="w-14 h-14 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center text-2xl mb-5"
+                >
+                  <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">
+                  Penyaluran ZIS
+                </h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                  Pengelolaan Zakat Maal, Fitrah, Infaq, dan Sedekah secara
+                  syar'i tepat sasaran bagi 8 asnaf.
+                </p>
+                <button
+                  onclick="switchTab('upz')"
+                  class="text-emerald-700 hover:text-emerald-900 font-semibold text-sm inline-flex items-center gap-1"
+                >
+                  Kalkulator Zakat
+                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+
+              <!-- Card 3 -->
+              <div
+                class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition"
+              >
+                <div
+                  class="w-14 h-14 bg-rose-100 text-rose-700 rounded-2xl flex items-center justify-center text-2xl mb-5"
+                >
+                  <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">
+                  Layanan P2K Jenazah
+                </h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                  Layanan siaga 24 jam untuk pengurusan pemulasaran jenazah
+                  lengkap beserta armada ambulans.
+                </p>
+                <button
+                  onclick="switchTab('p2k')"
+                  class="text-emerald-700 hover:text-emerald-900 font-semibold text-sm inline-flex items-center gap-1"
+                >
+                  Info Prosedur <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+
+              <!-- Card 4 -->
+              <div
+                class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition"
+              >
+                <div
+                  class="w-14 h-14 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-2xl mb-5"
+                >
+                  <i class="fa-solid fa-mosque"></i>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">
+                  Kemakmuran Masjid
+                </h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                  Pengelolaan ibadah harian, shalat Jumat, Peringatan Hari Besar
+                  Islam (PHBI), dan fasilitas jamaah.
+                </p>
+                <button
+                  onclick="switchTab('takmir')"
+                  class="text-emerald-700 hover:text-emerald-900 font-semibold text-sm inline-flex items-center gap-1"
+                >
+                  Jadwal Shalat <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Berita & Pengumuman Terbaru -->
+        <div class="py-16 bg-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4"
+            >
+              <div>
+                <span
+                  class="text-emerald-700 font-bold text-sm uppercase tracking-wider"
+                  >Kabar Yayasan</span
+                >
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                  Pengumuman & Agenda Terbaru
+                </h2>
+              </div>
+              <span
+                class="text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200"
+                >Diperbarui Minggu ini</span
+              >
+            </div>
+
+            <div
+              id="announcement-feed"
+              class="grid grid-cols-1 md:grid-cols-3 gap-6"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: ORGANISASI                          -->
+      <!-- ========================================== -->
+      <section id="content-organisasi" class="tab-content hidden">
+        <div class="bg-emerald-900 text-white py-12 bg-islamic-pattern">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-extrabold tracking-tight">
+              Struktur Organisasi & Kepengurusan
+            </h2>
+            <p
+              class="text-emerald-200 mt-2 text-sm sm:text-base max-w-2xl mx-auto"
+            >
+              Susunan Pembina, Pengawas, dan Pengurus Harian Yayasan Bina Umat
+              Sawunggaling Masa Khidmah 2024–2029
+            </p>
+          </div>
+        </div>
+
+        <div class="py-12 bg-slate-50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- Chart Visual Hierarchy -->
+            <div
+              class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center"
+            >
+              <h3
+                class="text-lg font-bold text-emerald-950 mb-6 uppercase tracking-wider"
+              >
+                Hirarki Pengurus Utama
+              </h3>
+
+              <!-- Top Board -->
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mb-8"
+              >
+                <div
+                  class="bg-emerald-50 border-2 border-emerald-600 p-4 rounded-xl"
+                >
+                  <span
+                    class="bg-emerald-700 text-white text-xs px-2.5 py-0.5 rounded font-semibold"
+                    >Dewan Pembina</span
+                  >
+                  <h4 class="font-bold text-slate-900 text-lg mt-2">
+                    KH. Drs. Abdullah Fatoni, M.Ag.
+                  </h4>
+                  <p class="text-xs text-slate-600">Ketua Dewan Pembina</p>
+                </div>
+                <div
+                  class="bg-emerald-50 border-2 border-emerald-600 p-4 rounded-xl"
+                >
+                  <span
+                    class="bg-emerald-700 text-white text-xs px-2.5 py-0.5 rounded font-semibold"
+                    >Dewan Pengawas</span
+                  >
+                  <h4 class="font-bold text-slate-900 text-lg mt-2">
+                    H. Bambang Sugipto, S.H.
+                  </h4>
+                  <p class="text-xs text-slate-600">Ketua Dewan Pengawas</p>
+                </div>
+              </div>
+
+              <!-- Connector Line -->
+              <div class="w-0.5 h-6 bg-emerald-600 mx-auto my-2"></div>
+
+              <!-- Executive Leader -->
+              <div class="max-w-md mx-auto mb-8">
+                <div
+                  class="bg-gold-50 border-2 border-gold-500 p-5 rounded-xl shadow-md"
+                >
+                  <span
+                    class="bg-gold-500 text-slate-950 text-xs px-3 py-0.5 rounded font-extrabold uppercase"
+                    >Ketua Umum Yayasan</span
+                  >
+                  <h4 class="font-bold text-slate-900 text-xl mt-2">
+                    H. Ir. Rahmat Hidayat, M.T.
+                  </h4>
+                  <p class="text-xs text-slate-600">
+                    Penanggung Jawab Eksekutif Yayasan
+                  </p>
+                </div>
+              </div>
+
+              <!-- Connector Line -->
+              <div class="w-0.5 h-6 bg-emerald-600 mx-auto my-2"></div>
+
+              <!-- Secretariat & Finance -->
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto"
+              >
+                <div
+                  class="bg-slate-100 border border-slate-300 p-4 rounded-xl"
+                >
+                  <span class="text-xs text-emerald-800 font-bold uppercase"
+                    >Sekretariat</span
+                  >
+                  <h5 class="font-bold text-slate-900 mt-1">
+                    Ustadz M. Ridwan, S.Pd.I.
+                  </h5>
+                  <p class="text-xs text-slate-500">Sekretaris Umum</p>
+                </div>
+                <div
+                  class="bg-slate-100 border border-slate-300 p-4 rounded-xl"
+                >
+                  <span class="text-xs text-emerald-800 font-bold uppercase"
+                    >Kebendaharaan</span
+                  >
+                  <h5 class="font-bold text-slate-900 mt-1">
+                    H. Supriyadi, S.E.
+                  </h5>
+                  <p class="text-xs text-slate-500">Bendahara Umum</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Divisi & Badan Otonom Grid -->
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 mb-6 text-center">
+                Kepala Divisi & Otonom
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Person 1 -->
+                <div
+                  class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4"
+                >
+                  <div
+                    class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xl flex items-center justify-center flex-shrink-0 border-2 border-emerald-600"
+                  >
+                    MS
+                  </div>
+                  <div>
+                    <span
+                      class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded"
+                      >Ketua UPZ</span
+                    >
+                    <h4 class="font-bold text-slate-900 text-base mt-1">
+                      H. M. Syarif, S.Ag.
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      Penanggung jawab penerimaan & penyaluran ZIS
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Person 2 -->
+                <div
+                  class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4"
+                >
+                  <div
+                    class="w-16 h-16 rounded-full bg-amber-100 text-amber-800 font-bold text-xl flex items-center justify-center flex-shrink-0 border-2 border-amber-500"
+                  >
+                    SS
+                  </div>
+                  <div>
+                    <span
+                      class="text-xs font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded"
+                      >Koordinator P2K</span
+                    >
+                    <h4 class="font-bold text-slate-900 text-base mt-1">
+                      H. Sugeng Santoso
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      Layanan Pemulasaran Jenazah & Pembangunan
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Person 3 -->
+                <div
+                  class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4"
+                >
+                  <div
+                    class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xl flex items-center justify-center flex-shrink-0 border-2 border-emerald-600"
+                  >
+                    AR
+                  </div>
+                  <div>
+                    <span
+                      class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded"
+                      >Ketua Takmir</span
+                    >
+                    <h4 class="font-bold text-slate-900 text-base mt-1">
+                      Ust. Ahmad Rozali
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      Pengelolaan kemakmuran & kegiatan masjid
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Person 4 -->
+                <div
+                  class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4"
+                >
+                  <div
+                    class="w-16 h-16 rounded-full bg-blue-100 text-blue-800 font-bold text-xl flex items-center justify-center flex-shrink-0 border-2 border-blue-500"
+                  >
+                    FA
+                  </div>
+                  <div>
+                    <span
+                      class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded"
+                      >Divisi Pendidikan</span
+                    >
+                    <h4 class="font-bold text-slate-900 text-base mt-1">
+                      Ustdzh. Farida, S.Pd.
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      Kepala Kurikulum TPQ & Tahfidz
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Person 5 -->
+                <div
+                  class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4"
+                >
+                  <div
+                    class="w-16 h-16 rounded-full bg-purple-100 text-purple-800 font-bold text-xl flex items-center justify-center flex-shrink-0 border-2 border-purple-500"
+                  >
+                    BH
+                  </div>
+                  <div>
+                    <span
+                      class="text-xs font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded"
+                      >Divisi Humas & IT</span
+                    >
+                    <h4 class="font-bold text-slate-900 text-base mt-1">
+                      Budi Hendrawan, S.Kom.
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      Publikasi, Website & Komunikasi Umat
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Person 6 -->
+                <div
+                  class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4"
+                >
+                  <div
+                    class="w-16 h-16 rounded-full bg-rose-100 text-rose-800 font-bold text-xl flex items-center justify-center flex-shrink-0 border-2 border-rose-500"
+                  >
+                    SW
+                  </div>
+                  <div>
+                    <span
+                      class="text-xs font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded"
+                      >Divisi Keputrian</span
+                    >
+                    <h4 class="font-bold text-slate-900 text-base mt-1">
+                      Hj. Siti Wahyuni
+                    </h4>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      Koordinator Majelis Taklim Muslimah
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: UPZ (UNIT PENGUMPUL ZAKAT)         -->
+      <!-- ========================================== -->
+      <section id="content-upz" class="tab-content hidden">
+        <!-- UPZ Header Banner -->
+        <div class="bg-emerald-900 text-white py-12 bg-islamic-pattern">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span
+              class="bg-gold-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-full uppercase"
+              >Unit Pengumpul Zakat (UPZ) Resmi</span
+            >
+            <h2 class="text-3xl font-extrabold tracking-tight mt-3">
+              Pengelolaan Zakat, Infaq & Sedekah (ZIS)
+            </h2>
+            <p
+              class="text-emerald-200 mt-2 text-sm sm:text-base max-w-2xl mx-auto"
+            >
+              "Ambillah zakat dari sebagian harta mereka, dengan zakat itu kamu
+              membersihkan dan menyucikan mereka..." (QS. At-Taubah: 103)
+            </p>
+          </div>
+        </div>
+
+        <div class="py-12 bg-slate-50" id="zakat-calculator">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- Zakat Calculator Widget Card -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden"
+            >
+              <div
+                class="bg-emerald-800 text-white p-6 flex flex-col sm:flex-row items-center justify-between gap-4"
+              >
+                <div>
+                  <h3 class="text-xl font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-calculator text-gold-400"></i>
+                    Kalkulator Zakat Interaktif
+                  </h3>
+                  <p class="text-emerald-200 text-xs sm:text-sm">
+                    Hitung kewajiban zakat penghasilan atau zakat maal Anda
+                    sesuai ketentuan syariat.
+                  </p>
+                </div>
+                <div
+                  class="flex bg-emerald-950 p-1 rounded-xl text-xs font-semibold"
+                >
+                  <button
+                    onclick="switchZakatType('penghasilan')"
+                    id="zakat-tab-penghasilan"
+                    class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition"
+                  >
+                    Zakat Penghasilan
+                  </button>
+                  <button
+                    onclick="switchZakatType('maal')"
+                    id="zakat-tab-maal"
+                    class="px-3 py-1.5 rounded-lg text-emerald-300 hover:text-white transition"
+                  >
+                    Zakat Maal / Harta
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-8">
+                <!-- Zakat Penghasilan Form -->
+                <div id="zakat-form-penghasilan" class="space-y-6">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label class="block text-sm font-bold text-slate-700 mb-2"
+                        >Penghasilan Per Bulan (Gaji/Bonus) (Rp)</label
+                      >
+                      <input
+                        type="number"
+                        id="input-gaji"
+                        placeholder="Contoh: 10000000"
+                        oninput="calculateZakat()"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-sm font-bold text-slate-700 mb-2"
+                        >Penghasilan Lain-lain (Per Bulan) (Rp)</label
+                      >
+                      <input
+                        type="number"
+                        id="input-bonus"
+                        placeholder="0"
+                        oninput="calculateZakat()"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900"
+                      />
+                    </div>
+                  </div>
+                  <div
+                    class="p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1"
+                  >
+                    <p class="font-bold">
+                      <i class="fa-solid fa-circle-info text-amber-600"></i>
+                      Ketentuan Nisab Zakat Penghasilan:
+                    </p>
+                    <p>
+                      Nisab 85 gram emas per tahun (setara ± Rp 7.791.666 /
+                      bulan dengan estimasi emas Rp 1.100.000/gram). Kadar zakat
+                      adalah <strong>2,5%</strong>.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Zakat Maal Form -->
+                <div id="zakat-form-maal" class="space-y-6 hidden">
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                      <label class="block text-sm font-bold text-slate-700 mb-2"
+                        >Nilai Tabungan/Giro (Rp)</label
+                      >
+                      <input
+                        type="number"
+                        id="input-tabungan"
+                        placeholder="0"
+                        oninput="calculateZakat()"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-sm font-bold text-slate-700 mb-2"
+                        >Nilai Emas / Surat Berharga (Rp)</label
+                      >
+                      <input
+                        type="number"
+                        id="input-emas"
+                        placeholder="0"
+                        oninput="calculateZakat()"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-sm font-bold text-slate-700 mb-2"
+                        >Hutang Jangka Pendek (Rp)</label
+                      >
+                      <input
+                        type="number"
+                        id="input-hutang"
+                        placeholder="0"
+                        oninput="calculateZakat()"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900"
+                      />
+                    </div>
+                  </div>
+                  <div
+                    class="p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1"
+                  >
+                    <p class="font-bold">
+                      <i class="fa-solid fa-circle-info text-amber-600"></i>
+                      Ketentuan Nisab Zakat Maal:
+                    </p>
+                    <p>
+                      Nisab Harta simpanan setara 85 gram emas (± Rp 93.500.000)
+                      yang tersimpan selama 1 tahun (Haul). Kadar zakat
+                      <strong>2,5%</strong>.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Result Display -->
+                <div
+                  class="mt-8 pt-6 border-t border-slate-200 bg-slate-50 p-6 rounded-xl flex flex-col md:flex-row items-center justify-between gap-6"
+                >
+                  <div>
+                    <span
+                      class="text-xs text-slate-500 uppercase font-bold tracking-wider"
+                      >Total Wajib Zakat Anda:</span
+                    >
+                    <div
+                      class="text-3xl sm:text-4xl font-extrabold text-emerald-800 mt-1"
+                      id="zakat-result"
+                    >
+                      Rp 0
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1" id="zakat-status">
+                      Silakan masukkan angka penghasilan/harta Anda.
+                    </p>
+                  </div>
+                  <button
+                    onclick="openDonateModal()"
+                    class="w-full md:w-auto bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2"
+                  >
+                    <i class="fa-solid fa-paper-plane"></i> Bayar Sekarang via
+                    Transfer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bank Accounts & QRIS Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <!-- Bank Info -->
+              <div
+                class="lg:col-span-7 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6"
+              >
+                <h3
+                  class="text-xl font-bold text-slate-900 flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-building-columns text-emerald-700"></i>
+                  Rekening Resmi Rekening Donasi & ZIS
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  Anda dapat mengirimkan zakat, infaq, maupun sedekah secara
+                  langsung melalui nomor rekening resmi Yayasan Bina Umat
+                  Sawunggaling berikut:
+                </p>
+
+                <div class="space-y-4">
+                  <!-- Bank 1 -->
+                  <div
+                    class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-4"
+                  >
+                    <div class="flex items-center gap-4">
+                      <div
+                        class="bg-emerald-800 text-white font-black text-xs px-3 py-2 rounded-lg"
+                      >
+                        BSI
+                      </div>
+                      <div>
+                        <p class="text-xs text-slate-500 font-semibold">
+                          Bank Syariah Indonesia (BSI)
+                        </p>
+                        <p
+                          class="font-bold text-slate-900 text-lg tracking-wider"
+                          id="no-bsi"
+                        >
+                          7123-4567-89
+                        </p>
+                        <p class="text-xs text-slate-600">
+                          a.n. Yayasan Bina Umat Sawunggaling
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      onclick="copyToClipboard('7123456789', 'BSI')"
+                      class="text-xs bg-white border border-slate-300 hover:border-emerald-600 px-3 py-2 rounded-lg font-semibold text-slate-700 hover:text-emerald-700 transition flex items-center gap-1.5"
+                    >
+                      <i class="fa-regular fa-copy"></i> Salin
+                    </button>
+                  </div>
+
+                  <!-- Bank 2 -->
+                  <div
+                    class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-4"
+                  >
+                    <div class="flex items-center gap-4">
+                      <div
+                        class="bg-blue-800 text-white font-black text-xs px-3 py-2 rounded-lg"
+                      >
+                        BCA
+                      </div>
+                      <div>
+                        <p class="text-xs text-slate-500 font-semibold">
+                          Bank Central Asia (BCA)
+                        </p>
+                        <p
+                          class="font-bold text-slate-900 text-lg tracking-wider"
+                          id="no-bca"
+                        >
+                          8035244669
+                        </p>
+                        <p class="text-xs text-slate-600">
+                          a.n. Yayasan Bina Umat Sawunggaling
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      onclick="copyToClipboard('8035244669', 'BCA')"
+                      class="text-xs bg-white border border-slate-300 hover:border-emerald-600 px-3 py-2 rounded-lg font-semibold text-slate-700 hover:text-emerald-700 transition flex items-center gap-1.5"
+                    >
+                      <i class="fa-regular fa-copy"></i> Salin
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pt-2">
+                  <a
+                    href="https://wa.me/6285165806532?text=Assalamu%27alaikum%2C%20saya%20ingin%20konfirmasi%20transfer%20donasi%2FZIS."
+                    target="_blank"
+                    class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-5 py-3 rounded-xl transition"
+                  >
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Konfirmasi
+                    Transfer via WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <!-- QRIS Modal/Display -->
+              <div
+                class="lg:col-span-5 bg-gradient-to-br from-emerald-800 to-emerald-950 text-white p-8 rounded-2xl shadow-md flex flex-col items-center text-center justify-between"
+              >
+                <div>
+                  <span
+                    class="bg-gold-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-full uppercase"
+                    >Scan Praktis</span
+                  >
+                  <h3 class="text-xl font-bold mt-3 mb-2">
+                    QRIS Yayasan Bina Umat
+                  </h3>
+                  <p class="text-xs text-emerald-200">
+                    Mendukung GoPay, OVO, Dana, ShopeePay, LinkAja & Mobile
+                    Banking Seluruh Indonesia.
+                  </p>
+                </div>
+
+                <div
+                  class="bg-white p-4 rounded-2xl shadow-xl my-6 border-4 border-gold-400"
+                >
+                  <img
+                    src="QRIS_BCA.jpeg"
+                    alt="QRIS Code"
+                    class="w-48 h-48 rounded-lg object-cover"
+                  />
+                </div>
+
+                <p class="text-xs text-emerald-300">
+                  NMID: ID102030405060708 • Terverifikasi OJK & BI
+                </p>
+              </div>
+            </div>
+
+            <!-- Transparency Table -->
+            <div
+              class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm"
+            >
+              <div
+                class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4"
+              >
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900">
+                    Transparansi Laporan ZIS (Bulan Agustus 2026)
+                  </h3>
+                  <p class="text-xs text-slate-500 mt-1">
+                    Laporan publikasi pertanggungjawaban dana zakat, infaq, dan
+                    sedekah.
+                  </p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span
+                    class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200"
+                    >Audit Internal Lulus</span
+                  >
+                  <button
+                    onclick="exportTransparencyReport('PDF')"
+                    class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm active:scale-95"
+                    title="Unduh Laporan Transparansi PDF"
+                  >
+                    <i class="fa-solid fa-file-pdf text-red-600"></i> Unduh PDF
+                  </button>
+                  <button
+                    onclick="exportTransparencyReport('Excel')"
+                    class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm active:scale-95"
+                    title="Unduh Laporan Transparansi Excel"
+                  >
+                    <i class="fa-solid fa-file-excel text-emerald-600"></i> Unduh Excel
+                  </button>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-slate-600">
+                  <thead
+                    class="text-xs text-slate-700 uppercase bg-slate-100 border-b border-slate-200"
+                  >
+                    <tr>
+                      <th class="px-4 py-3">Kategori</th>
+                      <th class="px-4 py-3">Penerimaan</th>
+                      <th class="px-4 py-3">Penyaluran</th>
+                      <th class="px-4 py-3">Penerima Manfaat</th>
+                      <th class="px-4 py-3">Saldo Akhir</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                      <td class="px-4 py-3 font-semibold text-slate-900">
+                        Zakat Maal & Penghasilan
+                      </td>
+                      <td class="px-4 py-3 text-emerald-700 font-semibold">
+                        Rp 45.200.000
+                      </td>
+                      <td class="px-4 py-3 text-red-600 font-semibold">
+                        Rp 42.000.000
+                      </td>
+                      <td class="px-4 py-3">120 Fakir / Dhuafa</td>
+                      <td class="px-4 py-3 font-bold text-slate-900">
+                        Rp 3.200.000
+                      </td>
+                    </tr>
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                      <td class="px-4 py-3 font-semibold text-slate-900">
+                        Infaq & Sedekah Terikat
+                      </td>
+                      <td class="px-4 py-3 text-emerald-700 font-semibold">
+                        Rp 28.500.000
+                      </td>
+                      <td class="px-4 py-3 text-red-600 font-semibold">
+                        Rp 25.100.000
+                      </td>
+                      <td class="px-4 py-3">45 Santri Tahfidz</td>
+                      <td class="px-4 py-3 font-bold text-slate-900">
+                        Rp 3.400.000
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-4 py-3 font-semibold text-slate-900">
+                        Kotak Infaq Subuh Masjid
+                      </td>
+                      <td class="px-4 py-3 text-emerald-700 font-semibold">
+                        Rp 12.800.000
+                      </td>
+                      <td class="px-4 py-3 text-red-600 font-semibold">
+                        Rp 10.500.000
+                      </td>
+                      <td class="px-4 py-3">Operasional Kajian</td>
+                      <td class="px-4 py-3 font-bold text-slate-900">
+                        Rp 2.300.000
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 4: P2K                                 -->
+      <!-- ========================================== -->
+      <section id="content-p2k" class="tab-content hidden">
+        <!-- P2K Hero -->
+        <div class="bg-rose-900 text-white py-12 bg-islamic-pattern">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span
+              class="bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase"
+              >Layanan Kemanusiaan & Keagamaan</span
+            >
+            <h2 class="text-3xl font-extrabold tracking-tight mt-3">
+              P2K (Panitia Pemulasaran & Pembangunan)
+            </h2>
+            <p
+              class="text-rose-200 mt-2 text-sm sm:text-base max-w-2xl mx-auto"
+            >
+              Membantu jamaah dan masyarakat dalam urusan pemulasaran jenazah
+              syar'i serta pembangunan sarana keagamaan.
+            </p>
+          </div>
+        </div>
+
+        <div class="py-12 bg-slate-50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- Emergency Callout Box -->
+            <div
+              class="bg-gradient-to-r from-red-600 to-rose-700 text-white p-8 rounded-2xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6"
+            >
+              <div class="space-y-2 text-center md:text-left">
+                <span
+                  class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full"
+                  >Siaga 24 Jam Non-Stop</span
+                >
+                <h3 class="text-2xl sm:text-3xl font-black">
+                  Butuh Emergency Pemulasaran Jenazah?
+                </h3>
+                <p class="text-red-100 text-sm max-w-xl">
+                  Tim P2K Yayasan Bina Umat Sawunggaling siap melayani
+                  pemandikan, pengkafanan, menshalatkan, hingga pengantaran
+                  ambulans ke pemakaman.
+                </p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                <a
+                  href="tel:081234567890"
+                  class="bg-white text-red-700 hover:bg-red-50 font-extrabold px-6 py-3.5 rounded-xl text-center shadow-lg transition flex items-center justify-center gap-2"
+                >
+                  <i class="fa-solid fa-phone-volume"></i> Call: 0812-3456-7890
+                </a>
+              </div>
+            </div>
+
+            <!-- Flow Procedure -->
+            <div
+              class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm"
+            >
+              <h3 class="text-xl font-bold text-slate-900 mb-8 text-center">
+                4 Langkah Prosedur Layanan Pemulasaran
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                  class="relative p-6 bg-slate-50 rounded-xl border border-slate-200"
+                >
+                  <div
+                    class="w-10 h-10 bg-red-600 text-white font-black rounded-full flex items-center justify-center text-base mb-4"
+                  >
+                    1
+                  </div>
+                  <h4 class="font-bold text-slate-900 mb-1">Pelaporan Duka</h4>
+                  <p class="text-xs text-slate-600">
+                    Keluarga menghubungi hotline P2K 24 Jam dan menyampaikan
+                    lokasi duka.
+                  </p>
+                </div>
+
+                <div
+                  class="relative p-6 bg-slate-50 rounded-xl border border-slate-200"
+                >
+                  <div
+                    class="w-10 h-10 bg-red-600 text-white font-black rounded-full flex items-center justify-center text-base mb-4"
+                  >
+                    2
+                  </div>
+                  <h4 class="font-bold text-slate-900 mb-1">
+                    Penjemputan / Perlengkapan
+                  </h4>
+                  <p class="text-xs text-slate-600">
+                    Tim membawa perlengkapan kafan, perlengkapan mandikan, dan
+                    keranda lengkap.
+                  </p>
+                </div>
+
+                <div
+                  class="relative p-6 bg-slate-50 rounded-xl border border-slate-200"
+                >
+                  <div
+                    class="w-10 h-10 bg-red-600 text-white font-black rounded-full flex items-center justify-center text-base mb-4"
+                  >
+                    3
+                  </div>
+                  <h4 class="font-bold text-slate-900 mb-1">
+                    Pemulasaran & Shalat
+                  </h4>
+                  <p class="text-xs text-slate-600">
+                    Proses pemandikan, pengkafanan sesuai sunnah, dilanjutkan
+                    shalat jenazah berjamaah.
+                  </p>
+                </div>
+
+                <div
+                  class="relative p-6 bg-slate-50 rounded-xl border border-slate-200"
+                >
+                  <div
+                    class="w-10 h-10 bg-red-600 text-white font-black rounded-full flex items-center justify-center text-base mb-4"
+                  >
+                    4
+                  </div>
+                  <h4 class="font-bold text-slate-900 mb-1">
+                    Pengantaran Ambulans
+                  </h4>
+                  <p class="text-xs text-slate-600">
+                    Ambulans mengantar jenazah ke lokasi pemakaman yang dituju
+                    dengan pengawalan.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Pembangunan Progress Tracker -->
+            <div
+              class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6"
+            >
+              <div
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4"
+              >
+                <div>
+                  <span class="text-xs font-bold text-emerald-700 uppercase"
+                    >Program Pembangunan P2K</span
+                  >
+                  <h3 class="text-2xl font-bold text-slate-900">
+                    Renovasi Gedung TPQ & Ruang Tahfidz 2 Lantai
+                  </h3>
+                </div>
+                <span
+                  class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-300"
+                  >Tahap Pengerjaan 78%</span
+                >
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm font-semibold">
+                  <span
+                    >Dana Terkumpul:
+                    <strong class="text-emerald-700"
+                      >Rp 195.000.000</strong
+                    ></span
+                  >
+                  <span
+                    >Target Total:
+                    <strong class="text-slate-900">Rp 250.000.000</strong></span
+                  >
+                </div>
+                <div
+                  class="w-full bg-slate-200 h-4 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="bg-gradient-to-r from-emerald-600 to-gold-500 h-full rounded-full"
+                    style="width: 78%"
+                  ></div>
+                </div>
+                <p class="text-xs text-slate-500 text-right">
+                  Dibutuhkan sisa Rp 55.000.000 untuk penyelesaian lantai 2 & AC
+                </p>
+              </div>
+
+              <div class="pt-4 flex flex-wrap gap-4">
+                <button
+                  onclick="
+                    switchTab('upz');
+                    document
+                      .getElementById('zakat-calculator')
+                      .scrollIntoView({ behavior: 'smooth' });
+                  "
+                  class="bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition"
+                >
+                  Infaq Pembangunan Sekarang
+                </button>
+              </div>
+            </div>
+
+            <!-- Gallery P2K -->
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 mb-6">
+                Dokumentasi Kegiatan P2K
+              </h3>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div
+                  class="bg-slate-200 h-40 rounded-xl overflow-hidden relative group"
+                >
+                  <img
+                    src="https://placehold.co/400x300/065f46/ffffff?text=Ambulans+P2K"
+                    alt="Ambulans P2K"
+                    class="w-full h-full object-cover group-hover:scale-105 transition"
+                  />
+                </div>
+                <div
+                  class="bg-slate-200 h-40 rounded-xl overflow-hidden relative group"
+                >
+                  <img
+                    src="https://placehold.co/400x300/047857/ffffff?text=Pelatihan+Pemulasaran"
+                    alt="Pelatihan Pemulasaran"
+                    class="w-full h-full object-cover group-hover:scale-105 transition"
+                  />
+                </div>
+                <div
+                  class="bg-slate-200 h-40 rounded-xl overflow-hidden relative group"
+                >
+                  <img
+                    src="https://placehold.co/400x300/064e3b/ffffff?text=Proyek+Gedung+TPQ"
+                    alt="Proyek TPQ"
+                    class="w-full h-full object-cover group-hover:scale-105 transition"
+                  />
+                </div>
+                <div
+                  class="bg-slate-200 h-40 rounded-xl overflow-hidden relative group"
+                >
+                  <img
+                    src="https://placehold.co/400x300/d97706/ffffff?text=Bakti+Sosial"
+                    alt="Bakti Sosial"
+                    class="w-full h-full object-cover group-hover:scale-105 transition"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 5: TAKMIR                              -->
+      <!-- ========================================== -->
+      <section id="content-takmir" class="tab-content hidden">
+        <!-- Takmir Header -->
+        <div class="bg-emerald-900 text-white py-12 bg-islamic-pattern">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span
+              class="bg-gold-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-full uppercase"
+              >Takmir Masjid Bina Umat Sawunggaling</span
+            >
+            <h2 class="text-3xl font-extrabold tracking-tight mt-3">
+              Kemakmuran Masjid & Jadwal Ibadah
+            </h2>
+            <p
+              class="text-emerald-200 mt-2 text-sm sm:text-base max-w-2xl mx-auto"
+            >
+              "Hanya yang memakmurkan masjid-masjid Allah ialah orang-orang yang
+              beriman kepada Allah dan Hari kemudian..." (QS. At-Taubah: 18)
+            </p>
+          </div>
+        </div>
+
+        <div class="py-12 bg-slate-50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- Prayer Times Widget Card -->
+            <div
+              class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 text-white p-6 sm:p-8 rounded-2xl shadow-xl relative overflow-hidden"
+            >
+              <div
+                class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-emerald-700/60 pb-6"
+              >
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span
+                      class="text-xs text-gold-400 font-bold uppercase tracking-wider"
+                      id="prayer-region-title"
+                      >Jadwal Shalat Hari Ini (Semarang & Sekitarnya)</span
+                    >
+                    <button
+                      onclick="openCityPickerModal()"
+                      class="text-[11px] bg-emerald-800/90 hover:bg-emerald-700 text-emerald-200 hover:text-white border border-emerald-600/60 px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 font-semibold transition cursor-pointer shadow-sm active:scale-95"
+                      title="Klik untuk ganti kota / wilayah"
+                    >
+                      <i class="fa-solid fa-location-dot text-gold-400"></i>
+                      <span id="badge-city-name">Kota Semarang (WIB)</span>
+                      <i
+                        class="fa-solid fa-chevron-down text-[9px] text-emerald-300"
+                      ></i>
+                    </button>
+                  </div>
+                  <h3
+                    class="text-2xl sm:text-3xl font-black mt-1.5"
+                    id="live-date"
+                  >
+                    Memuat Tanggal...
+                  </h3>
+                  <div
+                    class="text-xs text-emerald-200/90 mt-1 flex items-center gap-2 flex-wrap"
+                  >
+                    <span
+                      class="font-mono text-gold-300 font-semibold"
+                      id="live-clock"
+                      >--:--:-- WIB</span
+                    >
+                    <span>•</span>
+                    <span id="prayer-status-text" class="text-emerald-300"
+                      >Sinkronisasi jadwal Kemenag...</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="bg-emerald-950/90 px-5 py-3 rounded-xl border border-emerald-700 text-center w-full md:w-auto min-w-[220px] shadow-inner"
+                >
+                  <span
+                    class="text-xs text-emerald-300 block"
+                    id="countdown-label"
+                    >Menuju Shalat Berikutnya:</span
+                  >
+                  <span
+                    class="text-xl sm:text-2xl font-bold text-gold-400 font-mono tracking-wider block my-0.5"
+                    id="prayer-countdown"
+                    >00:00:00</span
+                  >
+                  <span
+                    class="text-xs text-emerald-200 block font-medium"
+                    id="next-prayer-name"
+                    >Memuat...</span
+                  >
+                </div>
+              </div>
+
+              <!-- Grid Prayer Times (Clickable Interactive Cards) -->
+              <div
+                class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 pt-6"
+                id="prayer-grid"
+              >
+                <!-- Subuh -->
+                <div
+                  id="card-subuh"
+                  onclick="openPrayerDetailModal('subuh')"
+                  class="bg-white/10 backdrop-blur-md p-4 rounded-xl text-center border border-white/10 transition-all duration-300 cursor-pointer hover:bg-white/20 hover:scale-105 active:scale-95 group relative shadow"
+                  title="Klik untuk panduan niat & doa Subuh"
+                >
+                  <span
+                    id="label-subuh"
+                    class="text-xs text-emerald-200 block font-medium"
+                    >Subuh</span
+                  >
+                  <span
+                    id="time-subuh"
+                    class="text-xl font-extrabold text-white"
+                    >04:13 WIB</span
+                  >
+                  <span
+                    class="text-[10px] text-emerald-300/70 block mt-0.5 group-hover:text-gold-300 transition"
+                  >
+                    <i class="fa-solid fa-circle-info text-[9px]"></i> Panduan &
+                    Doa
+                  </span>
+                </div>
+                <!-- Dzuhur -->
+                <div
+                  id="card-dzuhur"
+                  onclick="openPrayerDetailModal('dzuhur')"
+                  class="bg-white/10 backdrop-blur-md p-4 rounded-xl text-center border border-white/10 transition-all duration-300 cursor-pointer hover:bg-white/20 hover:scale-105 active:scale-95 group relative shadow"
+                  title="Klik untuk panduan niat & doa Dzuhur"
+                >
+                  <span
+                    id="label-dzuhur"
+                    class="text-xs text-emerald-200 block font-medium"
+                    >Dzuhur</span
+                  >
+                  <span
+                    id="time-dzuhur"
+                    class="text-xl font-extrabold text-white"
+                    >11:35 WIB</span
+                  >
+                  <span
+                    class="text-[10px] text-emerald-300/70 block mt-0.5 group-hover:text-gold-300 transition"
+                  >
+                    <i class="fa-solid fa-circle-info text-[9px]"></i> Panduan &
+                    Doa
+                  </span>
+                </div>
+                <!-- Ashar -->
+                <div
+                  id="card-ashar"
+                  onclick="openPrayerDetailModal('ashar')"
+                  class="bg-white/10 backdrop-blur-md p-4 rounded-xl text-center border border-white/10 transition-all duration-300 cursor-pointer hover:bg-white/20 hover:scale-105 active:scale-95 group relative shadow"
+                  title="Klik untuk panduan niat & doa Ashar"
+                >
+                  <span
+                    id="label-ashar"
+                    class="text-xs text-emerald-200 block font-medium"
+                    >Ashar</span
+                  >
+                  <span
+                    id="time-ashar"
+                    class="text-xl font-extrabold text-white"
+                    >14:46 WIB</span
+                  >
+                  <span
+                    class="text-[10px] text-emerald-300/70 block mt-0.5 group-hover:text-gold-300 transition"
+                  >
+                    <i class="fa-solid fa-circle-info text-[9px]"></i> Panduan &
+                    Doa
+                  </span>
+                </div>
+                <!-- Maghrib -->
+                <div
+                  id="card-maghrib"
+                  onclick="openPrayerDetailModal('maghrib')"
+                  class="bg-white/10 backdrop-blur-md p-4 rounded-xl text-center border border-white/10 transition-all duration-300 cursor-pointer hover:bg-white/20 hover:scale-105 active:scale-95 group relative shadow"
+                  title="Klik untuk panduan niat & doa Maghrib"
+                >
+                  <span
+                    id="label-maghrib"
+                    class="text-xs text-emerald-200 block font-medium"
+                    >Maghrib</span
+                  >
+                  <span
+                    id="time-maghrib"
+                    class="text-xl font-extrabold text-white"
+                    >17:37 WIB</span
+                  >
+                  <span
+                    class="text-[10px] text-emerald-300/70 block mt-0.5 group-hover:text-gold-300 transition"
+                  >
+                    <i class="fa-solid fa-circle-info text-[9px]"></i> Panduan &
+                    Doa
+                  </span>
+                </div>
+                <!-- Isya -->
+                <div
+                  id="card-isya"
+                  onclick="openPrayerDetailModal('isya')"
+                  class="bg-white/10 backdrop-blur-md p-4 rounded-xl text-center border border-white/10 col-span-2 sm:col-span-1 transition-all duration-300 cursor-pointer hover:bg-white/20 hover:scale-105 active:scale-95 group relative shadow"
+                  title="Klik untuk panduan niat & doa Isya"
+                >
+                  <span
+                    id="label-isya"
+                    class="text-xs text-emerald-200 block font-medium"
+                    >Isya</span
+                  >
+                  <span id="time-isya" class="text-xl font-extrabold text-white"
+                    >18:46 WIB</span
+                  >
+                  <span
+                    class="text-[10px] text-emerald-300/70 block mt-0.5 group-hover:text-gold-300 transition"
+                  >
+                    <i class="fa-solid fa-circle-info text-[9px]"></i> Panduan &
+                    Doa
+                  </span>
+                </div>
+              </div>
+
+              <!-- Interactive Prayer Action Toolbar -->
+              <div
+                class="mt-6 pt-4 border-t border-emerald-700/50 flex flex-wrap items-center justify-between gap-3 text-xs"
+              >
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button
+                    onclick="openCityPickerModal()"
+                    class="bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white px-3 py-1.5 rounded-lg border border-white/15 transition flex items-center gap-1.5 font-semibold active:scale-95"
+                  >
+                    <i class="fa-solid fa-earth-asia text-gold-400"></i>
+                    <span>Ganti Kota / Wilayah</span>
+                  </button>
+
+                  <button
+                    onclick="playAdzanSoundDemo()"
+                    id="btn-adzan-sound"
+                    class="bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white px-3 py-1.5 rounded-lg border border-white/15 transition flex items-center gap-1.5 font-semibold active:scale-95"
+                  >
+                    <i class="fa-solid fa-volume-high text-gold-400"></i>
+                    <span>Tes Suara Adzan</span>
+                  </button>
+
+                  <button
+                    onclick="toggleTimeSimulator()"
+                    id="btn-toggle-sim"
+                    class="bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 hover:text-gold-200 px-3 py-1.5 rounded-lg border border-gold-400/40 transition flex items-center gap-1.5 font-semibold active:scale-95"
+                  >
+                    <i class="fa-solid fa-flask text-gold-400"></i>
+                    <span>Simulasi / Uji Waktu</span>
+                  </button>
+                </div>
+
+                <div
+                  class="text-[11px] text-emerald-300/80 italic flex items-center gap-1.5"
+                >
+                  <i class="fa-solid fa-hand-pointer text-gold-400"></i>
+                  <span
+                    >Tip: Klik kartu shalat untuk melihat panduan niat & doa
+                    lengkap.</span
+                  >
+                </div>
+              </div>
+
+              <!-- Interactive Time Simulator Bar (Toggleable) -->
+              <div
+                id="time-simulator-bar"
+                class="hidden mt-4 p-4 rounded-xl bg-emerald-950/90 border border-gold-400/40 animate-in fade-in slide-in-from-top-2 duration-200"
+              >
+                <div
+                  class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3"
+                >
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="w-2 h-2 rounded-full bg-gold-400 animate-ping"
+                    ></span>
+                    <span
+                      class="font-bold text-xs text-gold-300 uppercase tracking-wide"
+                    >
+                      Mode Simulasi Uji Waktu Shalat
+                    </span>
+                    <span
+                      class="text-[10px] bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded border border-gold-400/30"
+                    >
+                      Uji Interaktif
+                    </span>
+                  </div>
+                  <button
+                    onclick="resetToRealTime()"
+                    class="bg-rose-600/80 hover:bg-rose-600 text-white px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 self-start sm:self-auto"
+                  >
+                    <i class="fa-solid fa-rotate-left"></i> Kembali ke Jam Nyata
+                  </button>
+                </div>
+                <p class="text-[11px] text-emerald-200 mb-3 leading-relaxed">
+                  Pilih salah satu waktu shalat di bawah untuk melihat bagaimana
+                  indikator aktif dan countdown berpindah secara otomatis:
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    onclick="simulatePrayerTime('subuh')"
+                    class="px-3 py-1.5 bg-white/10 hover:bg-emerald-600 border border-white/20 rounded-lg text-xs font-bold text-white transition hover:scale-105 active:scale-95"
+                  >
+                    🌅 Waktu Subuh (04:30)
+                  </button>
+                  <button
+                    onclick="simulatePrayerTime('dzuhur')"
+                    class="px-3 py-1.5 bg-white/10 hover:bg-emerald-600 border border-white/20 rounded-lg text-xs font-bold text-white transition hover:scale-105 active:scale-95"
+                  >
+                    ☀️ Waktu Dzuhur (12:00)
+                  </button>
+                  <button
+                    onclick="simulatePrayerTime('ashar')"
+                    class="px-3 py-1.5 bg-white/10 hover:bg-emerald-600 border border-white/20 rounded-lg text-xs font-bold text-white transition hover:scale-105 active:scale-95"
+                  >
+                    ⛅ Waktu Ashar (15:15)
+                  </button>
+                  <button
+                    onclick="simulatePrayerTime('maghrib')"
+                    class="px-3 py-1.5 bg-white/10 hover:bg-emerald-600 border border-white/20 rounded-lg text-xs font-bold text-white transition hover:scale-105 active:scale-95"
+                  >
+                    🌆 Waktu Maghrib (17:45)
+                  </button>
+                  <button
+                    onclick="simulatePrayerTime('isya')"
+                    class="px-3 py-1.5 bg-white/10 hover:bg-emerald-600 border border-white/20 rounded-lg text-xs font-bold text-white transition hover:scale-105 active:scale-95"
+                  >
+                    🌙 Waktu Isya (19:30)
+                  </button>
+                  <div
+                    class="flex items-center gap-1.5 bg-white/5 px-2 py-1 rounded-lg border border-white/10"
+                  >
+                    <span class="text-[11px] text-emerald-300">Jam Bebas:</span>
+                    <input
+                      type="time"
+                      id="custom-sim-time"
+                      onchange="simulateCustomTime(this.value)"
+                      class="bg-emerald-900/90 text-white text-xs px-2 py-0.5 rounded border border-emerald-600 focus:outline-none focus:ring-1 focus:ring-gold-400"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Friday Khatib Schedule & Kajian Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <!-- Friday Khatib Schedule -->
+              <div
+                class="lg:col-span-6 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6"
+              >
+                <div class="flex items-center justify-between">
+                  <h3
+                    class="text-xl font-bold text-slate-900 flex items-center gap-2"
+                  >
+                    <i class="fa-solid fa-kaaba text-emerald-700"></i> Schedule
+                    Khatib & Imam Shalat Jumat
+                  </h3>
+                  <span
+                    class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded"
+                    >Bulan Ini</span
+                  >
+                </div>
+
+                <div id="homepage-khatib-list" class="space-y-3"></div>
+              </div>
+
+              <div
+                class="lg:col-span-6 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6"
+              >
+                <h3
+                  class="text-xl font-bold text-slate-900 flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-book-open-reader text-emerald-700"></i>
+                  Agenda Kajian Rutin
+                </h3>
+
+                <div id="homepage-kajian-list" class="space-y-4"></div>
+
+                  <div
+                    class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start gap-4"
+                  >
+                    <div
+                      class="bg-amber-600 text-white font-bold text-xs p-2.5 rounded-lg text-center w-20 flex-shrink-0"
+                    >
+                      SABTU<br /><span class="text-gold-200 text-sm"
+                        >08.30 WIB</span
+                      >
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-slate-900">
+                        Majelis Taklim Muslimah Bina Umat
+                      </h4>
+                      <p class="text-xs text-slate-600 mt-0.5">
+                        Pemateri: Hj. Siti Wahyuni & Tim
+                      </p>
+                      <span
+                        class="text-[10px] text-amber-800 font-semibold bg-amber-100 px-2 py-0.5 rounded mt-2 inline-block"
+                        >Khusus Ibu-Ibu / Jamaah Wanita</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mosque Facilities Showcase -->
+            <div
+              class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm"
+            >
+              <h3 class="text-xl font-bold text-slate-900 mb-6 text-center">
+                Fasilitas Masjid Bina Umat
+              </h3>
+              <div
+                class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center"
+              >
+                <div
+                  class="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:border-emerald-500 transition"
+                >
+                  <i
+                    class="fa-solid fa-snowflake text-2xl text-emerald-700 mb-2"
+                  ></i>
+                  <h4 class="font-bold text-slate-900 text-sm">Full AC</h4>
+                  <p class="text-[11px] text-slate-500">Ruang Utama Sejuk</p>
+                </div>
+
+                <div
+                  class="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:border-emerald-500 transition"
+                >
+                  <i
+                    class="fa-solid fa-wifi text-2xl text-emerald-700 mb-2"
+                  ></i>
+                  <h4 class="font-bold text-slate-900 text-sm">Free Wi-Fi</h4>
+                  <p class="text-[11px] text-slate-500">Akses Jamaah</p>
+                </div>
+
+                <div
+                  class="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:border-emerald-500 transition"
+                >
+                  <i
+                    class="fa-solid fa-faucet-drip text-2xl text-emerald-700 mb-2"
+                  ></i>
+                  <h4 class="font-bold text-slate-900 text-sm">
+                    Air Minum Gratis
+                  </h4>
+                  <p class="text-[11px] text-slate-500">Refill Water Station</p>
+                </div>
+
+                <div
+                  class="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:border-emerald-500 transition"
+                >
+                  <i
+                    class="fa-solid fa-wheelchair text-2xl text-emerald-700 mb-2"
+                  ></i>
+                  <h4 class="font-bold text-slate-900 text-sm">
+                    Ramah Difabel
+                  </h4>
+                  <p class="text-[11px] text-slate-500">Ramp & Kursi Roda</p>
+                </div>
+
+                <div
+                  class="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:border-emerald-500 transition"
+                >
+                  <i
+                    class="fa-solid fa-square-parking text-2xl text-emerald-700 mb-2"
+                  ></i>
+                  <h4 class="font-bold text-slate-900 text-sm">Parkir Luas</h4>
+                  <p class="text-[11px] text-slate-500">Mobil & Sepeda Motor</p>
+                </div>
+
+                <div
+                  class="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:border-emerald-500 transition"
+                >
+                  <i
+                    class="fa-solid fa-book text-2xl text-emerald-700 mb-2"
+                  ></i>
+                  <h4 class="font-bold text-slate-900 text-sm">Perpustakaan</h4>
+                  <p class="text-[11px] text-slate-500">Buku Islam Lengkap</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="bg-emerald-950 text-white border-t border-emerald-800 pt-12 pb-6"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <!-- Col 1: Identity -->
+          <div class="md:col-span-5 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0">
+                <img
+                  src="Logo Yayasan.png"
+                  alt="Logo Yayasan Bina Umat Sawunggaling"
+                  class="w-full h-full object-contain drop-shadow-md"
+                />
+              </div>
+              <h3 class="text-lg font-extrabold text-white">
+                YAYASAN BINA UMAT SAWUNGGALING
+              </h3>
+            </div>
+            <p class="text-xs text-emerald-200 leading-relaxed">
+              Lembaga sosial keagamaan yang berdedikasi membangun kemandirian
+              spiritual, pendidikan, dan kesejahteraan umat berbasis masjid dan
+              nilai-nilai Al-Qur'an.
+            </p>
+            <div class="text-xs text-emerald-300 space-y-1">
+              <p
+                class="cursor-pointer hover:text-gold-400 transition flex items-start gap-1 group"
+                onclick="openMapModal()"
+                title="Klik untuk melihat peta lokasi Yayasan"
+              >
+                <i
+                  class="fa-solid fa-location-dot text-gold-400 w-5 mt-0.5 group-hover:animate-bounce"
+                ></i>
+                <span class="group-hover:underline">
+                  Jl. Sawunggaling No. 45, Wonokromo, Kota Surabaya, Jawa Timur
+                  60242
+                </span>
+              </p>
+              <p>
+                <i class="fa-solid fa-phone text-gold-400 w-5"></i> (031)
+                829-1234 / 0812-3456-7890
+              </p>
+              <p>
+                <i class="fa-solid fa-envelope text-gold-400 w-5"></i>
+                sekretariat@binaumat-sawunggaling.or.id
+              </p>
+            </div>
+          </div>
+
+          <!-- Col 2: Navigation Links -->
+          <div class="md:col-span-3 space-y-3">
+            <h4
+              class="font-bold text-gold-400 text-sm uppercase tracking-wider"
+            >
+              Navigasi Cepat
+            </h4>
+            <ul class="text-xs space-y-2 text-emerald-200">
+              <li>
+                <button
+                  onclick="switchTab('beranda')"
+                  class="hover:text-gold-400 transition"
+                >
+                  Beranda Utama
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="switchTab('organisasi')"
+                  class="hover:text-gold-400 transition"
+                >
+                  Struktur Organisasi Yayasan
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="switchTab('upz')"
+                  class="hover:text-gold-400 transition"
+                >
+                  Kalkulator Zakat & Rekening ZIS
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="switchTab('p2k')"
+                  class="hover:text-gold-400 transition"
+                >
+                  Layanan P2K 24 Jam
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="switchTab('takmir')"
+                  class="hover:text-gold-400 transition"
+                >
+                  Jadwal Shalat & Khatib Jumat
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Map Preview Card -->
+          <div class="md:col-span-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4
+                class="font-bold text-gold-400 text-sm uppercase tracking-wider"
+              >
+                Lokasi Peta Yayasan
+              </h4>
+              <span
+                class="inline-flex items-center gap-1 text-[10px] bg-emerald-800/80 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-700"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"
+                ></span>
+                Peta Aktif
+              </span>
+            </div>
+            <div
+              class="bg-emerald-900 p-3 rounded-xl border border-emerald-800 text-xs text-emerald-200 space-y-2.5 shadow-md"
+            >
+              <!-- Google Maps Iframe Embed -->
+              <div
+                class="w-full h-36 rounded-lg overflow-hidden border border-emerald-700/60 relative group shadow-inner bg-slate-900"
+              >
+                <iframe
+                  title="Peta Lokasi Yayasan Bina Umat Sawunggaling"
+                  src="https://maps.google.com/maps?q=Jl.+Sawunggaling+No.+45,+Wonokromo,+Kota+Surabaya,+Jawa+Timur+60242&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-full border-0"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <p class="text-[11px] leading-tight text-emerald-200">
+                <i class="fa-solid fa-location-dot text-gold-400 mr-1"></i>
+                Jl. Sawunggaling No. 45, Wonokromo, Pekalongan (5 mnt dari
+                Stasiun Trem/Bus Wonokromo).
+              </p>
+              <div class="flex items-center gap-2 pt-1">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Jl.+Sawunggaling+No.+45,+Wonokromo,+Kota+Surabaya,+Jawa+Timur+60242"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 bg-gold-500 hover:bg-gold-600 text-slate-900 font-bold text-[11px] py-1.5 px-2 rounded-lg text-center transition flex items-center justify-center gap-1.5 shadow-sm"
+                >
+                  <i class="fa-solid fa-diamond-turn-right text-xs"></i>
+                  Petunjuk Arah
+                </a>
+                <button
+                  type="button"
+                  onclick="openMapModal()"
+                  class="bg-emerald-800 hover:bg-emerald-700 text-emerald-100 font-medium text-[11px] py-1.5 px-2.5 rounded-lg text-center transition border border-emerald-700 flex items-center justify-center gap-1"
+                >
+                  <i class="fa-solid fa-expand text-xs"></i>
+                  Perbesar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Copyright -->
+        <div
+          class="border-t border-emerald-900 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-emerald-400 gap-4"
+        >
+          <p>
+            © 2026 Yayasan Bina Umat Sawunggaling. Hak Cipta Dilindungi
+            Undang-Undang.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="#" class="hover:text-gold-400"
+              ><i class="fa-brands fa-facebook text-base"></i
+            ></a>
+            <a href="#" class="hover:text-gold-400"
+              ><i class="fa-brands fa-instagram text-base"></i
+            ></a>
+            <a href="#" class="hover:text-gold-400"
+              ><i class="fa-brands fa-youtube text-base"></i
+            ></a>
+            <a href="#" class="hover:text-gold-400"
+              ><i class="fa-brands fa-whatsapp text-base"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL POPUP SYSTEM -->
+    <!-- Detail News / General Modal -->
+    <div
+      id="general-modal"
+      class="fixed inset-0 bg-slate-950/60 z-50 hidden items-center justify-center p-4 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative"
+      >
+        <button
+          onclick="closeModal()"
+          class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+        >
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+        <h3 id="modal-title" class="text-xl font-bold text-slate-900">
+          Judul Modal
+        </h3>
+        <div class="w-12 h-1 bg-gold-500 rounded-full"></div>
+        <p id="modal-body" class="text-sm text-slate-600 leading-relaxed">
+          Isi berita atau informasi detail...
+        </p>
+        <div class="pt-2 text-right">
+          <button
+            onclick="closeModal()"
+            class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- P2K Emergency Modal -->
+    <div
+      id="emergency-modal"
+      class="fixed inset-0 bg-slate-950/60 z-50 hidden items-center justify-center p-4 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border-t-8 border-red-600 relative"
+      >
+        <button
+          onclick="closeEmergencyModal()"
+          class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+        >
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-xl font-bold flex-shrink-0"
+          >
+            <i class="fa-solid fa-truck-medical"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Layanan P2K 24 Jam</h3>
+            <p class="text-xs text-red-600 font-bold">
+              Siaga Darurat Pemulasaran Jenazah
+            </p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Silakan hubungi koordinator siaga kami di bawah ini untuk bantuan
+          pengurusan jenazah, pemandikan, ambulans, dan pemakaman.
+        </p>
+        <div
+          class="space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs"
+        >
+          <p>
+            <strong>Koordinator 1:</strong> H. Sugeng Santoso (0812-3456-7890)
+          </p>
+          <p>
+            <strong>Koordinator 2:</strong> Ust. Ahmad Rozali (0813-9876-5432)
+          </p>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <a
+            href="tel:085165806532"
+            class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-3 rounded-xl text-center shadow transition"
+          >
+            <i class="fa-solid fa-phone"></i> Panggil Langsung
+          </a>
+          <a
+            href="https://wa.me/6285165806532?text=Assalamu%27alaikum%2C%20saya%20membutuhkan%20layanan%20pemulasaran%20jenazah%20P2K."
+            target="_blank"
+            class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold text-xs py-3 rounded-xl text-center shadow transition"
+          >
+            <i class="fa-brands fa-whatsapp"></i> Chat WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Map Modal -->
+    <div
+      id="map-modal"
+      class="fixed inset-0 bg-slate-950/70 z-50 hidden items-center justify-center p-3 sm:p-4 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 shadow-2xl relative overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+      >
+        <button
+          onclick="closeMapModal()"
+          class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center transition"
+          title="Tutup Peta"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 pr-8">
+          <div
+            class="w-11 h-11 bg-emerald-100 text-emerald-800 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
+          >
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+          <div>
+            <h3
+              class="text-base sm:text-lg font-bold text-slate-900 leading-tight"
+            >
+              Peta Lokasi Yayasan Bina Umat Sawunggaling
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Jl. Sawunggaling No. 45, Wonokromo, Kota Pekalongan, Jawa Timur
+              60242
+            </p>
+          </div>
+        </div>
+
+        <!-- Google Maps Embed Large -->
+        <div
+          class="w-full h-72 sm:h-96 rounded-xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100"
+        >
+          <iframe
+            title="Google Maps Interaktif Yayasan Bina Umat Sawunggaling"
+            src="https://maps.google.com/maps?q=Jl.+Sawunggaling+No.+45,+Wonokromo,+Kota+Surabaya,+Jawa+Timur+60242&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <!-- Directions & Info Bar -->
+        <div
+          class="bg-emerald-50 p-3 rounded-xl border border-emerald-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs"
+        >
+          <div class="text-emerald-900 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-emerald-600 text-sm"></i>
+            <span>± 5 Menit dari Stasiun / Terminal Wonokromo Surabaya.</span>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Jl.+Sawunggaling+No.+45,+Wonokromo,+Kota+Surabaya,+Jawa+Timur+60242"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 sm:flex-initial bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-sm text-xs"
+            >
+              <i class="fa-solid fa-diamond-turn-right text-gold-400"></i>
+              Buka di Google Maps
+            </a>
+            <button
+              onclick="closeMapModal()"
+              class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2 px-4 rounded-xl transition text-xs"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Prayer Detail Modal -->
+    <div
+      id="prayer-detail-modal"
+      class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-3 sm:p-4 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl relative overflow-hidden border border-emerald-100 animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto"
+      >
+        <button
+          onclick="closePrayerDetailModal()"
+          class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center transition"
+          title="Tutup Modal"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <!-- Header -->
+        <div
+          class="flex items-center gap-3 pr-8 border-b border-slate-100 pb-4"
+        >
+          <div
+            class="w-12 h-12 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center text-xl flex-shrink-0 shadow-sm"
+          >
+            <i class="fa-solid fa-mosque"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3
+                id="pdm-title"
+                class="text-xl font-black text-slate-900 leading-tight"
+              >
+                Shalat Subuh
+              </h3>
+              <span
+                id="pdm-rakaat"
+                class="text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full"
+              >
+                2 Raka'at
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Waktu Masuk Hari Ini:
+              <strong id="pdm-time" class="text-emerald-700 font-extrabold"
+                >04:13 WIB</strong
+              >
+            </p>
+          </div>
+        </div>
+
+        <!-- Niat Shalat -->
+        <div
+          class="space-y-2 bg-emerald-50/70 p-4 rounded-2xl border border-emerald-100"
+        >
+          <div class="flex items-center justify-between">
+            <span
+              class="text-xs font-bold text-emerald-900 uppercase tracking-wide flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-book-quran text-gold-600"></i> Lafadz Niat
+              Shalat Fardhu
+            </span>
+            <span class="text-[10px] text-emerald-700 font-medium"
+              >Sendiri / Munfarid</span
+            >
+          </div>
+          <p
+            id="pdm-arab"
+            class="font-arabic text-xl text-right text-emerald-950 font-bold leading-loose pt-1"
+          >
+            أُصَلِّى فَرْضَ الصُّبْحِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ
+            أَدَاءً لِلَّهِ تَعَالَى
+          </p>
+          <p
+            id="pdm-latin"
+            class="text-xs font-semibold text-emerald-800 italic"
+          >
+            Ushallii fardhash-shubhi rak'ataini mustaqbilal qiblati adaa'an
+            lillaahi Ta'aalaa.
+          </p>
+          <p
+            id="pdm-arti"
+            class="text-xs text-slate-600 border-t border-emerald-200/60 pt-2 mt-2 leading-relaxed"
+          >
+            "Aku niat shalat fardhu Subuh dua raka'at menghadap kiblat karena
+            Allah Ta'ala."
+          </p>
+        </div>
+
+        <!-- Doa & Dzikir Sesudah Shalat -->
+        <div
+          class="space-y-1.5 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs"
+        >
+          <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-hands-praying text-emerald-600"></i>
+            Dzikir & Doa Utama Sesudah Shalat
+          </h4>
+          <p id="pdm-doa" class="text-slate-600 leading-relaxed text-[11px]">
+            Astaghfirullahal 'adzim (3x), Allahumma antas salam wa minkas salam
+            tabarakta ya dzal jalali wal ikram. Dilanjutkan membaca Ayat Kursi &
+            Tasbih, Tahmid, Takbir (33x).
+          </p>
+        </div>
+
+        <!-- Keutamaan -->
+        <div
+          class="bg-gold-50/80 p-3.5 rounded-2xl border border-gold-200 text-xs"
+        >
+          <div class="flex items-start gap-2">
+            <i
+              class="fa-solid fa-star text-gold-600 text-sm mt-0.5 flex-shrink-0"
+            ></i>
+            <div>
+              <span class="font-bold text-gold-900 block"
+                >Keutamaan Waktu Shalat:</span
+              >
+              <p
+                id="pdm-keutamaan"
+                class="text-gold-950/80 mt-0.5 text-[11px] leading-relaxed"
+              >
+                "Dua rakaat fajar (Subuh) lebih baik daripada dunia dan segala
+                isinya." (HR. Muslim)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button
+            onclick="playAdzanSoundDemo()"
+            class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-3 rounded-xl text-center shadow transition flex items-center justify-center gap-1.5"
+          >
+            <i class="fa-solid fa-volume-high text-gold-400"></i> Putar Nada
+            Adzan
+          </button>
+          <button
+            onclick="closePrayerDetailModal()"
+            class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs py-3 px-5 rounded-xl transition"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive City / Region Picker Modal -->
+    <div
+      id="city-picker-modal"
+      class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-3 sm:p-4 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative overflow-hidden border border-emerald-100 animate-in fade-in zoom-in-95 duration-200 max-h-[85vh] flex flex-col"
+      >
+        <button
+          onclick="closeCityPickerModal()"
+          class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center transition"
+          title="Tutup Modal"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <div class="flex items-center gap-3 pr-8">
+          <div
+            class="w-10 h-10 bg-emerald-100 text-emerald-800 rounded-xl flex items-center justify-center text-lg flex-shrink-0"
+          >
+            <i class="fa-solid fa-location-crosshairs"></i>
+          </div>
+          <div>
+            <h3
+              class="text-base sm:text-lg font-bold text-slate-900 leading-tight"
+            >
+              Pilih Wilayah / Kota
+            </h3>
+            <p class="text-xs text-slate-500">
+              Jadwal shalat otomatis disesuaikan secara real-time
+            </p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <i
+            class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"
+          ></i>
+          <input
+            type="text"
+            id="search-city-input"
+            oninput="filterCityList(this.value)"
+            placeholder="Cari kota / kabupaten..."
+            class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+          />
+        </div>
+
+        <div
+          id="city-list-container"
+          class="space-y-1.5 overflow-y-auto max-h-64 pr-1 text-xs"
+        >
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 flex justify-end">
+          <button
+            onclick="closeCityPickerModal()"
+            class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2 px-4 rounded-xl transition"
+          >
+            Batal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div
+      id="toast"
+      class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-2xl z-50 hidden transition items-center gap-2 border border-slate-700"
+    >
+      <i class="fa-solid fa-circle-check text-green-400 text-sm"></i>
+      <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+      // Current tab state
+      let currentTab = "beranda";
+      let currentZakatType = "penghasilan";
+
+      const ANNOUNCEMENT_STORAGE_KEY = "yayasan_announcement_list";
+
+      function getDefaultAnnouncements() {
+        return [
+          {
+            id: "announcement-default-1",
+            category: "Agenda Rutin",
+            title: "Kajian Subuh Tematik: Membangun Ekonomi Keluarga Syar'i",
+            content:
+              "Acara ini akan dilaksanakan pada hari Ahad, 22 September 2026 pukul 04.30 WIB bertempat di Ruang Utama Masjid Bina Umat Sawunggaling.",
+            date: "22 September 2026",
+          },
+          {
+            id: "announcement-default-2",
+            category: "Laporan UPZ",
+            title: "Penyaluran Beasiswa Orang Tua Asuh Tahfidz Bulan Ini",
+            content:
+              "Penyaluran dana zakat dan infaq diserahkan langsung oleh Ketua UPZ Bapak H. Muhammad Syarif kepada para santri penerima manfaat.",
+            date: "15 September 2026",
+          },
+          {
+            id: "announcement-default-3",
+            category: "Program P2K",
+            title: "Pelatihan Pemulasaran Jenazah Syar'i Angkatan IV",
+            content:
+              "Pelatihan ini gratis khusus untuk warga Sawunggaling. Dilaksanakan Sabtu mendatang di Hall Gedung Yayasan.",
+            date: "10 September 2026",
+          },
+        ];
+      }
+
+      function getAnnouncementsFromStorage() {
+        const saved = localStorage.getItem(ANNOUNCEMENT_STORAGE_KEY);
+
+        if (!saved) {
+          localStorage.setItem(
+            ANNOUNCEMENT_STORAGE_KEY,
+            JSON.stringify(getDefaultAnnouncements()),
+          );
+          return getDefaultAnnouncements();
+        }
+
+        try {
+          const parsed = JSON.parse(saved);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            localStorage.setItem(
+              ANNOUNCEMENT_STORAGE_KEY,
+              JSON.stringify(getDefaultAnnouncements()),
+            );
+            return getDefaultAnnouncements();
+          }
+          return parsed;
+        } catch (error) {
+          localStorage.setItem(
+            ANNOUNCEMENT_STORAGE_KEY,
+            JSON.stringify(getDefaultAnnouncements()),
+          );
+          return getDefaultAnnouncements();
+        }
+      }
+
+      function renderAnnouncementCards() {
+        const container = document.getElementById("announcement-feed");
+        if (!container) return;
+
+        const announcements = getAnnouncementsFromStorage();
+
+        container.innerHTML = announcements
+          .map((item) => {
+            const badgeClass =
+              item.category === "Agenda Rutin"
+                ? "bg-gold-500 text-slate-950"
+                : item.category === "Laporan UPZ"
+                  ? "bg-emerald-600 text-white"
+                  : "bg-rose-600 text-white";
+
+            const cardColor =
+              item.category === "Agenda Rutin"
+                ? "bg-emerald-800"
+                : item.category === "Laporan UPZ"
+                  ? "bg-emerald-900"
+                  : "bg-slate-800";
+
+            return `
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:shadow-md transition">
+                <div class="${cardColor} text-white h-40 flex items-center justify-center relative p-4 bg-islamic-pattern">
+                  <span class="${badgeClass} text-xs font-bold px-2.5 py-1 rounded-full absolute top-3 left-3">${item.category}</span>
+                  <i class="fa-solid fa-bullhorn text-6xl text-white/20"></i>
+                </div>
+                <div class="p-5">
+                  <div class="text-xs text-slate-500 mb-2 flex items-center gap-2">
+                    <i class="fa-regular fa-calendar"></i> ${item.date}
+                  </div>
+                  <h3 class="font-bold text-slate-900 text-base mb-2 hover:text-emerald-700 cursor-pointer">${item.title}</h3>
+                  <p class="text-slate-600 text-xs leading-relaxed mb-4 line-clamp-2">${item.content}</p>
+                  <button onclick="openModal('${item.title.replace(/'/g, "\\'")}', '${item.content.replace(/'/g, "\\'")}')" class="text-emerald-700 text-xs font-bold hover:underline">Baca Selengkapnya →</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      const SCHEDULE_STORAGE_KEY = "yayasan_schedule_data";
+
+      function getDefaultSchedule() {
+        return {
+          khatib: [
+            {
+              week: "Minggu 1",
+              date: "Jumat, 2 Oktober 2026",
+              name: "Ust. H. Mahfudz Solihin, Lc.",
+              title: "Menjaga Keikhlasan dalam Beramal Sosial",
+            },
+            {
+              week: "Minggu 2",
+              date: "Jumat, 9 Oktober 2026",
+              name: "Ust. Dr. M. Arifin, M.A.",
+              title: "Adab Islami dalam Bermasyarakat",
+            },
+          ],
+          kajian: [
+            {
+              day: "Senin Ba'da Isya",
+              title: "Kajian Tafsir Al-Qur'an (Juz 'Amma)",
+              speaker: "KH. Drs. Abdullah Fatoni, M.Ag.",
+            },
+            {
+              day: "Rabu Ba'da Subuh",
+              title: "Kajian Hadits Riyadhus Shalihin",
+              speaker: "Ust. M. Ridwan, S.Pd.I.",
+            },
+          ],
+        };
+      }
+
+      function getStoredSchedule() {
+        const saved = localStorage.getItem(SCHEDULE_STORAGE_KEY);
+        if (!saved) {
+          localStorage.setItem(
+            SCHEDULE_STORAGE_KEY,
+            JSON.stringify(getDefaultSchedule()),
+          );
+          return getDefaultSchedule();
+        }
+
+        try {
+          const parsed = JSON.parse(saved);
+          if (!parsed || !parsed.khatib || !parsed.kajian) {
+            localStorage.setItem(
+              SCHEDULE_STORAGE_KEY,
+              JSON.stringify(getDefaultSchedule()),
+            );
+            return getDefaultSchedule();
+          }
+          return parsed;
+        } catch (error) {
+          localStorage.setItem(
+            SCHEDULE_STORAGE_KEY,
+            JSON.stringify(getDefaultSchedule()),
+          );
+          return getDefaultSchedule();
+        }
+      }
+
+      function renderScheduleHomepage() {
+        const khatibList = document.getElementById("homepage-khatib-list");
+        const kajianList = document.getElementById("homepage-kajian-list");
+        const schedule = getStoredSchedule();
+
+        if (khatibList) {
+          khatibList.innerHTML = schedule.khatib
+            .map(
+              (item, index) => `
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+                  <div>
+                    <span class="text-xs ${index === 0 ? "text-emerald-700" : "text-slate-500"} font-bold">${item.date}</span>
+                    <h4 class="font-bold text-slate-900">${item.name}</h4>
+                    <p class="text-xs text-slate-500">Judul: "${item.title}"</p>
+                  </div>
+                  <span class="text-xs ${index === 0 ? "bg-emerald-800 text-white" : "bg-slate-200 text-slate-700"} font-bold px-2 py-1 rounded">${item.week}</span>
+                </div>
+              `,
+            )
+            .join("");
+        }
+
+        if (kajianList) {
+          kajianList.innerHTML = schedule.kajian
+            .map(
+              (item, index) => `
+                <div class="p-4 rounded-xl border ${index === 0 ? "border-emerald-200 bg-emerald-50/50" : "border-slate-200 bg-slate-50"} flex items-start gap-4">
+                  <div class="${index === 0 ? "bg-emerald-700 text-white" : index === 1 ? "bg-slate-800 text-white" : "bg-amber-600 text-white"} font-bold text-xs p-2.5 rounded-lg text-center w-20 flex-shrink-0">
+                    ${index === 0 ? "SENIN" : "RABU"}<br /><span class="${index === 0 ? "text-gold-400" : "text-gold-400"} text-sm">${index === 0 ? "BA'DA ISYA" : "BA'DA SUBUH"}</span>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-slate-900">${item.title}</h4>
+                    <p class="text-xs text-slate-600 mt-0.5">Pemateri: ${item.speaker}</p>
+                    <span class="text-[10px] ${index === 0 ? "text-emerald-800 font-semibold bg-emerald-100" : "text-slate-600 font-semibold bg-slate-200"} px-2 py-0.5 rounded mt-2 inline-block">
+                      ${index === 0 ? "Terbuka Untuk Umum (Pria & Wanita)" : "Termasuk Sarapan Bersama"}
+                    </span>
+                  </div>
+                </div>
+              `,
+            )
+            .join("");
+        }
+      }
+
+      window.onload = function () {
+        renderScheduleHomepage();
+        renderAnnouncementCards();
+
+        // Calculate default zakat on page load
+        calculateZakat();
+
+        // Start Automatic Prayer Times Engine for Semarang
+        initPrayerTimesEngine();
+      };
+
+      window.addEventListener("storage", function (event) {
+        if (event.key === ANNOUNCEMENT_STORAGE_KEY) {
+          renderAnnouncementCards();
+        }
+        if (event.key === SCHEDULE_STORAGE_KEY) {
+          renderScheduleHomepage();
+        }
+      });
+
+      // Tab Switching Logic
+      function switchTab(tabId) {
+        currentTab = tabId;
+
+        // Hide all tab content
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((el) => el.classList.add("hidden"));
+
+        // Show selected tab content
+        const targetContent = document.getElementById(`content-${tabId}`);
+        if (targetContent) {
+          targetContent.classList.remove("hidden");
+        }
+
+        // Update Desktop Tab Buttons
+        document.querySelectorAll("#desktop-nav .tab-btn").forEach((btn) => {
+          btn.classList.remove("active");
+          btn.classList.add("text-slate-600");
+        });
+
+        const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+        if (activeBtn) {
+          activeBtn.classList.add("active");
+          activeBtn.classList.remove("text-slate-600");
+        }
+
+        // Scroll smoothly to top of main area
+        window.scrollTo({ top: 120, behavior: "smooth" });
+      }
+
+      // Toggle Mobile Navigation Drawer
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.toggle("hidden");
+      }
+
+      // Zakat Type Switching
+      function switchZakatType(type) {
+        currentZakatType = type;
+        const formPenghasilan = document.getElementById(
+          "zakat-form-penghasilan",
+        );
+        const formMaal = document.getElementById("zakat-form-maal");
+        const tabPenghasilan = document.getElementById("zakat-tab-penghasilan");
+        const tabMaal = document.getElementById("zakat-tab-maal");
+
+        if (type === "penghasilan") {
+          formPenghasilan.classList.remove("hidden");
+          formMaal.classList.add("hidden");
+
+          tabPenghasilan.className =
+            "px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition";
+          tabMaal.className =
+            "px-3 py-1.5 rounded-lg text-emerald-300 hover:text-white transition";
+        } else {
+          formPenghasilan.classList.add("hidden");
+          formMaal.classList.remove("hidden");
+
+          tabMaal.className =
+            "px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition";
+          tabPenghasilan.className =
+            "px-3 py-1.5 rounded-lg text-emerald-300 hover:text-white transition";
+        }
+
+        calculateZakat();
+      }
+
+      // Calculate Zakat Function
+      function calculateZakat() {
+        let totalZakat = 0;
+        const resultElement = document.getElementById("zakat-result");
+        const statusElement = document.getElementById("zakat-status");
+
+        if (currentZakatType === "penghasilan") {
+          const gaji =
+            parseFloat(document.getElementById("input-gaji").value) || 0;
+          const bonus =
+            parseFloat(document.getElementById("input-bonus").value) || 0;
+          const totalBulanan = gaji + bonus;
+
+          // Monthly Nisab threshold: ~ Rp 7.791.666
+          const nisabBulanan = 7791666;
+
+          if (totalBulanan >= nisabBulanan) {
+            totalZakat = totalBulanan * 0.025;
+            statusElement.innerText =
+              "Penghasilan Anda memenuhi nisab zakat (2,5%).";
+            statusElement.className =
+              "text-xs text-emerald-700 font-semibold mt-1";
+          } else if (totalBulanan > 0) {
+            totalZakat = 0;
+            statusElement.innerText =
+              "Penghasilan belum mencapai nisab (Rp 7.791.666/bulan). Disarankan Infaq/Sedekah.";
+            statusElement.className =
+              "text-xs text-amber-700 font-semibold mt-1";
+          } else {
+            statusElement.innerText =
+              "Masukkan jumlah penghasilan bulanan Anda.";
+            statusElement.className = "text-xs text-slate-500 mt-1";
+          }
+        } else {
+          const tabungan =
+            parseFloat(document.getElementById("input-tabungan").value) || 0;
+          const emas =
+            parseFloat(document.getElementById("input-emas").value) || 0;
+          const hutang =
+            parseFloat(document.getElementById("input-hutang").value) || 0;
+
+          const totalHartaCair = tabungan + emas - hutang;
+          const nisabMaal = 93500000; // 85 grams * Rp 1.100.000
+
+          if (totalHartaCair >= nisabMaal) {
+            totalZakat = totalHartaCair * 0.025;
+            statusElement.innerText =
+              "Harta Anda telah mencapai nisab zakat maal (2,5%).";
+            statusElement.className =
+              "text-xs text-emerald-700 font-semibold mt-1";
+          } else if (totalHartaCair > 0) {
+            totalZakat = 0;
+            statusElement.innerText =
+              "Total harta belum mencapai nisab Zakat Maal (Rp 93.500.000).";
+            statusElement.className =
+              "text-xs text-amber-700 font-semibold mt-1";
+          } else {
+            statusElement.innerText = "Masukkan jumlah harta simpanan Anda.";
+            statusElement.className = "text-xs text-slate-500 mt-1";
+          }
+        }
+
+        resultElement.innerText =
+          "Rp " + Math.round(totalZakat).toLocaleString("id-ID");
+      }
+
+      // ==========================================
+      // AUTOMATIC INTERACTIVE PRAYER ENGINE (SEMARANG & SEKITARNYA)
+      // ==========================================
+      const INDONESIA_CITIES = {
+        semarang: {
+          name: "Kota Semarang (WIB)",
+          cityId: "1433",
+          lat: -6.9932,
+          lng: 110.4203,
+          tz: 7,
+          province: "Jawa Tengah",
+        },
+        kab_semarang: {
+          name: "Kab. Semarang (Ungaran)",
+          cityId: "1408",
+          lat: -7.1394,
+          lng: 110.4039,
+          tz: 7,
+          province: "Jawa Tengah",
+        },
+        demak: {
+          name: "Kab. Demak (WIB)",
+          cityId: "1406",
+          lat: -6.8944,
+          lng: 110.6386,
+          tz: 7,
+          province: "Jawa Tengah",
+        },
+        kendal: {
+          name: "Kab. Kendal (WIB)",
+          cityId: "1414",
+          lat: -6.9234,
+          lng: 110.2036,
+          tz: 7,
+          province: "Jawa Tengah",
+        },
+        kudus: {
+          name: "Kab. Kudus (WIB)",
+          cityId: "1416",
+          lat: -6.8048,
+          lng: 110.8405,
+          tz: 7,
+          province: "Jawa Tengah",
+        },
+        jepara: {
+          name: "Kab. Jepara (WIB)",
+          cityId: "1412",
+          lat: -6.5891,
+          lng: 110.6685,
+          tz: 7,
+          province: "Jawa Tengah",
+        },
+        salatiga: {
+          name: "Kota Salatiga (WIB)",
+          cityId: "1432",
+          lat: -7.3305,
+          lng: 110.5084,
+          tz: 7,
+          province: "Jawa Tengah",
+        },
+        surakarta: {
+          name: "Kota Surakarta / Solo",
+          cityId: "1430",
+          lat: -7.5755,
+          lng: 110.8243,
+          tz: 7,
+          province: "Jawa Tengah",
+        },
+        yogyakarta: {
+          name: "D.I. Yogyakarta (WIB)",
+          cityId: "1609",
+          lat: -7.7956,
+          lng: 110.3695,
+          tz: 7,
+          province: "D.I. Yogyakarta",
+        },
+        surabaya: {
+          name: "Kota Surabaya (WIB)",
+          cityId: "1638",
+          lat: -7.2575,
+          lng: 112.7521,
+          tz: 7,
+          province: "Jawa Timur",
+        },
+        jakarta: {
+          name: "DKI Jakarta (WIB)",
+          cityId: "1301",
+          lat: -6.2088,
+          lng: 106.8456,
+          tz: 7,
+          province: "DKI Jakarta",
+        },
+        bandung: {
+          name: "Kota Bandung (WIB)",
+          cityId: "1219",
+          lat: -6.9175,
+          lng: 107.6191,
+          tz: 7,
+          province: "Jawa Barat",
+        },
+      };
+
+      const PRAYER_DETAILS = {
+        subuh: {
+          name: "Shalat Subuh",
+          rakaat: "2 Raka'at",
+          waktu: "Fajar Shadiq hingga terbit fajar (Syuruq)",
+          niatArab:
+            "أُصَلِّى فَرْضَ الصُّبْح رَكَعتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى",
+          niatLatin:
+            "Usholli fardhash-shubhi rok'ataini mustaqbilal qiblati adaa'an lillaahi Ta'aala",
+          niatArti:
+            "Aku niat shalat fardhu Subuh dua raka'at menghadap kiblat karena Allah Ta'ala.",
+          doa: "Dianjurkan membaca doa Qunut pada raka'at kedua (khususnya Mazhab Syafi'i), dilanjutkan dengan Istighfar 3x, Ayat Kursi, membaca tasbih (33x), tahmid (33x), takbir (33x), serta doa memohon ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima.",
+          hadith:
+            '« مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ »\n"Barangsiapa yang shalat di dua waktu yang dingin (Subuh dan Ashar), maka dia masuk surga." (HR. Bukhari No. 574 & Muslim No. 635)',
+        },
+        dzuhur: {
+          name: "Shalat Dzuhur",
+          rakaat: "4 Raka'at (2 Raka'at saat Jum'atan)",
+          waktu:
+            "Tergelincirnya matahari ke barat hingga bayangan sama panjang",
+          niatArab:
+            "أُصَلِّي فَرْضَ الظُّهْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى",
+          niatLatin:
+            "Usholli fardhadh-dhuhri arba'a roka'aatin mustaqbilal qiblati adaa'an lillaahi Ta'aala",
+          niatArti:
+            "Aku niat shalat fardhu Dzuhur empat raka'at menghadap kiblat karena Allah Ta'ala.",
+          doa: "Setelah salam membaca istighfar, Allahumma antassalaam wa minkassalaam, Tasbih (33x), Tahmid (33x), Takbir (33x), dan memperbanyak doa memohon keberkahan rezeki serta kelancaran aktivitas harian.",
+          hadith:
+            '« إِنَّ أَبْوَابَ السَّمَاءِ تُفْتَحُ عِنْدَ زَوَالِ الشَّمْسِ فَأُحِبُّ أَنْ يُرْفَعَ لِي فِيهَا عَمَلٌ صَالِحٌ »\n"Sesungguhnya pintu-pintu langit dibuka saat tergelincirnya matahari (Dzuhur), maka aku suka jika amal salehku diangkat pada waktu tersebut." (HR. Tirmidzi No. 478)',
+        },
+        ashar: {
+          name: "Shalat Ashar (Shalat Wustha)",
+          rakaat: "4 Raka'at",
+          waktu:
+            "Bayangan lebih panjang dari benda hingga menjelang matahari terbenam",
+          niatArab:
+            "أُصَلِّي فَرْضَ الْعَصْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى",
+          niatLatin:
+            "Usholli fardhal 'ashri arba'a roka'aatin mustaqbilal qiblati adaa'an lillaahi Ta'aala",
+          niatArti:
+            "Aku niat shalat fardhu Ashar empat raka'at menghadap kiblat karena Allah Ta'ala.",
+          doa: "Membaca Dzikir Petang (Al-Matsurat / Dzikir Pagi & Petang), membaca Sayyidul Istighfar, Ayat Kursi, dan memohon perlindungan dari mara bahaya sepanjang malam.",
+          hadith:
+            '« حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ »\n"Peliharalah semua shalat(mu), dan (peliharalah) shalat wustha (Ashar)..." (QS. Al-Baqarah: 238)',
+        },
+        maghrib: {
+          name: "Shalat Maghrib",
+          rakaat: "3 Raka'at",
+          waktu: "Terbenamnya matahari hingga hilangnya mega merah (syafaq)",
+          niatArab:
+            "أُصَلِّي فَرْضَ الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى",
+          niatLatin:
+            "Usholli fardhal maghribi tsalaatsa roka'aatin mustaqbilal qiblati adaa'an lillaahi Ta'aala",
+          niatArti:
+            "Aku niat shalat fardhu Maghrib tiga raka'at menghadap kiblat karena Allah Ta'ala.",
+          doa: "Membaca doa setelah adzan maghrib (Allahumma hadza iqbaalu laylika...), membaca Surat Al-Ikhlas, Al-Falaq, An-Nas masing-masing 3x setelah shalat Maghrib.",
+          hadith:
+            '« لَا تَزَالُ أُمَّتِي بِخَيْرٍ مَا لَمْ يُؤَخِّرُوا الْمَغْرِبَ حَتَّى تَشْتَبِكَ النُّجُومُ »\n"Umatku senantiasa berada dalam kebaikan selama mereka tidak mengakhirkan shalat Maghrib hingga bintang-bintang bermunculan." (HR. Abu Dawud No. 418)',
+        },
+        isya: {
+          name: "Shalat Isya",
+          rakaat: "4 Raka'at",
+          waktu: "Hilangnya mega merah hingga terbitnya fajar shadiq",
+          niatArab:
+            "أُصَلِّي فَرْضَ الْعِشَاءِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى",
+          niatLatin:
+            "Usholli fardhal 'isyaa-i arba'a roka'aatin mustaqbilal qiblati adaa'an lillaahi Ta'aala",
+          niatArti:
+            "Aku niat shalat fardhu Isya empat raka'at menghadap kiblat karena Allah Ta'ala.",
+          doa: "Setelah shalat fardhu Isya disunnahkan Shalat Ba'diyah Isya 2 raka'at, Shalat Witir (1 atau 3 raka'at), dan membaca doa sebelum tidur setelah berdzikir.",
+          hadith:
+            '« مَنْ صَلَّى الْعِشَاءَ فِي جَمَاعَةٍ فَكَأَنَّمَا قَامَ نِصْفَ اللَّيْلِ، وَمَنْ صَلَّى الصُّبْحَ فِي جَمَاعَةٍ فَكَأَنَّمَا صَلَّى اللَّيْلَ كُلَّهُ »\n"Barangsiapa shalat Isya berjamaah maka seakan-akan ia shalat setengah malam, dan barangsiapa shalat Subuh berjamaah maka seakan-akan ia shalat semalam suntuk." (HR. Muslim No. 656)',
+        },
+      };
+
+      let currentCityKey = "semarang";
+      let prayerTimes = {
+        subuh: "04:13",
+        dzuhur: "11:35",
+        ashar: "14:46",
+        maghrib: "17:37",
+        isya: "18:46",
+      };
+
+      const prayerDisplayNames = {
+        subuh: "Subuh",
+        dzuhur: "Dzuhur",
+        ashar: "Ashar",
+        maghrib: "Maghrib",
+        isya: "Isya",
+      };
+
+      // State Simulator Waktu Interaktif (Testing purposes)
+      let simulationTimeOffset = 0; // dalam milidetik
+
+      // Algoritma Astronomi Solar Fallback Presisi
+      function calculateSolarPrayerTimes(targetDate, config) {
+        const d = targetDate.getDate();
+        const m = targetDate.getMonth() + 1;
+        const y = targetDate.getFullYear();
+        const lat = config.lat;
+        const lng = config.lng;
+        const tz = config.tz || 7;
+
+        const a = Math.floor((14 - m) / 12);
+        const Y = y + 4800 - a;
+        const M = m + 12 * a - 3;
+        const jd =
+          d +
+          Math.floor((153 * M + 2) / 5) +
+          365 * Y +
+          Math.floor(Y / 4) -
+          Math.floor(Y / 100) +
+          Math.floor(Y / 400) -
+          32045;
+        const D = jd - 2451545.0;
+        const g = (357.529 + 0.98560028 * D) % 360;
+        const q = (280.459 + 0.98564736 * D) % 360;
+        const L =
+          (q +
+            1.915 * Math.sin((g * Math.PI) / 180) +
+            0.02 * Math.sin((2 * g * Math.PI) / 180)) %
+          360;
+        const e = 23.439 - 0.00000036 * D;
+        const RA =
+          (Math.atan2(
+            Math.cos((e * Math.PI) / 180) * Math.sin((L * Math.PI) / 180),
+            Math.cos((L * Math.PI) / 180),
+          ) *
+            180) /
+          Math.PI /
+          15;
+        const EqT = q / 15 - (RA < 0 ? RA + 24 : RA);
+        const decl = Math.asin(
+          Math.sin((e * Math.PI) / 180) * Math.sin((L * Math.PI) / 180),
+        );
+        const noon = 12 + tz - lng / 15 - EqT;
+
+        function sunAngleTime(angle, direction) {
+          const rad = Math.PI / 180;
+          const cosHA =
+            (Math.sin(-angle * rad) - Math.sin(lat * rad) * Math.sin(decl)) /
+            (Math.cos(lat * rad) * Math.cos(decl));
+          if (cosHA < -1 || cosHA > 1) return null;
+          const HA = (Math.acos(cosHA) * 180) / Math.PI / 15;
+          return direction === "ccw" ? noon - HA : noon + HA;
+        }
+
+        const rad = Math.PI / 180;
+        const asrAlt =
+          (-Math.atan(1 / (1 + Math.tan(Math.abs(lat * rad - decl)))) * 180) /
+          Math.PI;
+        const asrTime = sunAngleTime(asrAlt, "cw");
+
+        // Parameter Standar Kemenag RI: Subuh 20°, Isya 18°, Ikhtiyat +2 menit
+        const tSubuh = sunAngleTime(20, "ccw") + 2 / 60;
+        const tDzuhur = noon + 2 / 60;
+        const tAshar = asrTime + 2 / 60;
+        const tMaghrib = sunAngleTime(0.833, "cw") + 2 / 60;
+        const tIsya = sunAngleTime(18, "cw") + 2 / 60;
+
+        function formatHour(hDec) {
+          if (!hDec || isNaN(hDec)) return "00:00";
+          const totalMinutes = Math.round(hDec * 60);
+          const hrs = Math.floor(totalMinutes / 60) % 24;
+          const mins = totalMinutes % 60;
+          return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
+        }
+
+        return {
+          subuh: formatHour(tSubuh),
+          dzuhur: formatHour(tDzuhur),
+          ashar: formatHour(tAshar),
+          maghrib: formatHour(tMaghrib),
+          isya: formatHour(tIsya),
+        };
+      }
+
+      // Ambil Jadwal Shalat Berdasarkan Kota Terpilih (Kemenag API + LocalStorage + Solar Math)
+      async function fetchCityPrayerTimes(cityKey) {
+        const cityConfig =
+          INDONESIA_CITIES[cityKey] || INDONESIA_CITIES.semarang;
+        currentCityKey = cityKey;
+
+        // Update badge kota di UI
+        const badgeCity = document.getElementById("badge-city-name");
+        if (badgeCity) badgeCity.innerText = cityConfig.name;
+
+        const regionTitle = document.getElementById("prayer-region-title");
+        if (regionTitle) {
+          regionTitle.innerText = `Jadwal Shalat Hari Ini (${cityConfig.name})`;
+        }
+
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        const cacheKey = `prayer_${cityKey}_${y}_${m}_${d}`;
+
+        // 1. Terapkan kalkulasi instan offline
+        const solarTimes = calculateSolarPrayerTimes(now, cityConfig);
+        prayerTimes = { ...solarTimes };
+        updatePrayerUI();
+
+        // 2. Cek Cache LocalStorage
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+          try {
+            const parsed = JSON.parse(cached);
+            if (parsed && parsed.subuh && parsed.dzuhur) {
+              prayerTimes = parsed;
+              updatePrayerUI();
+              const statusEl = document.getElementById("prayer-status-text");
+              if (statusEl)
+                statusEl.innerText = `Jadwal resmi Kemenag (${cityConfig.name}) aktif`;
+              return;
+            }
+          } catch (e) {}
+        }
+
+        // 3. Request API MyQuran (Kemenag RI)
+        try {
+          const response = await fetch(
+            `https://api.myquran.com/v2/sholat/jadwal/${cityConfig.cityId}/${y}/${m}/${d}`,
+            { cache: "no-cache" },
+          );
+          if (response.ok) {
+            const json = await response.json();
+            if (json && json.status && json.data && json.data.jadwal) {
+              const j = json.data.jadwal;
+              prayerTimes = {
+                subuh: j.subuh || prayerTimes.subuh,
+                dzuhur: j.dzuhur || prayerTimes.dzuhur,
+                ashar: j.ashar || prayerTimes.ashar,
+                maghrib: j.maghrib || prayerTimes.maghrib,
+                isya: j.isya || prayerTimes.isya,
+              };
+              localStorage.setItem(cacheKey, JSON.stringify(prayerTimes));
+              updatePrayerUI();
+              const statusEl = document.getElementById("prayer-status-text");
+              if (statusEl) {
+                statusEl.innerText = `Jadwal Kemenag RI (${cityConfig.name}) tersinkron`;
+              }
+            }
+          }
+        } catch (err) {
+          const statusEl = document.getElementById("prayer-status-text");
+          if (statusEl) statusEl.innerText = "Waktu shalat astronomi aktif";
+        }
+      }
+
+      function getPrayerDateObject(timeStr, baseDate) {
+        const [hh, mm] = timeStr.split(":").map(Number);
+        const dt = new Date(baseDate);
+        dt.setHours(hh, mm, 0, 0);
+        return dt;
+      }
+
+      // Loop Real-Time: Update Jam, Deteksi Shalat Aktif, dan Countdown
+      function updatePrayerUI() {
+        const realNow = new Date();
+        const now = new Date(realNow.getTime() + simulationTimeOffset);
+
+        // 1. Update Tanggal Live (Bahasa Indonesia)
+        const liveDateEl = document.getElementById("live-date");
+        if (liveDateEl) {
+          const days = [
+            "Ahad",
+            "Senin",
+            "Selasa",
+            "Rabu",
+            "Kamis",
+            "Jum'at",
+            "Sabtu",
+          ];
+          const months = [
+            "Januari",
+            "Februari",
+            "Maret",
+            "April",
+            "Mei",
+            "Juni",
+            "Juli",
+            "Agustus",
+            "September",
+            "Oktober",
+            "November",
+            "Desember",
+          ];
+          liveDateEl.innerText = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+        }
+
+        // 2. Update Jam Digital Live (WIB)
+        const liveClockEl = document.getElementById("live-clock");
+        if (liveClockEl) {
+          const curH = String(now.getHours()).padStart(2, "0");
+          const curM = String(now.getMinutes()).padStart(2, "0");
+          const curS = String(now.getSeconds()).padStart(2, "0");
+          liveClockEl.innerText = `${curH}:${curM}:${curS} WIB`;
+        }
+
+        // 3. Hitung Timestamp Waktu Shalat
+        const tSubuh = getPrayerDateObject(prayerTimes.subuh, now);
+        const tDzuhur = getPrayerDateObject(prayerTimes.dzuhur, now);
+        const tAshar = getPrayerDateObject(prayerTimes.ashar, now);
+        const tMaghrib = getPrayerDateObject(prayerTimes.maghrib, now);
+        const tIsya = getPrayerDateObject(prayerTimes.isya, now);
+
+        let activeKey = "isya";
+        let nextKey = "subuh";
+        let targetDate = tSubuh;
+
+        if (now < tSubuh) {
+          activeKey = "isya";
+          nextKey = "subuh";
+          targetDate = tSubuh;
+        } else if (now < tDzuhur) {
+          activeKey = "subuh";
+          nextKey = "dzuhur";
+          targetDate = tDzuhur;
+        } else if (now < tAshar) {
+          activeKey = "dzuhur";
+          nextKey = "ashar";
+          targetDate = tAshar;
+        } else if (now < tMaghrib) {
+          activeKey = "ashar";
+          nextKey = "maghrib";
+          targetDate = tMaghrib;
+        } else if (now < tIsya) {
+          activeKey = "maghrib";
+          nextKey = "isya";
+          targetDate = tIsya;
+        } else {
+          activeKey = "isya";
+          nextKey = "subuh";
+          const tomorrow = new Date(now);
+          tomorrow.setDate(tomorrow.getDate() + 1);
+          targetDate = getPrayerDateObject(prayerTimes.subuh, tomorrow);
+        }
+
+        // 4. Update Countdown Menuju Shalat Berikutnya
+        const countdownEl = document.getElementById("prayer-countdown");
+        const nextNameEl = document.getElementById("next-prayer-name");
+        if (countdownEl && nextNameEl) {
+          let diffMs = targetDate.getTime() - now.getTime();
+          if (diffMs < 0) diffMs = 0;
+          const diffSec = Math.floor(diffMs / 1000);
+          const hrs = Math.floor(diffSec / 3600);
+          const mins = Math.floor((diffSec % 3600) / 60);
+          const secs = diffSec % 60;
+
+          countdownEl.innerText = `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+          const isFriday = now.getDay() === 5;
+          let nextDisplayName = prayerDisplayNames[nextKey];
+          if (nextKey === "dzuhur" && isFriday) {
+            nextDisplayName = "Jum'at / Dzuhur";
+          }
+          nextNameEl.innerText = `${nextDisplayName} (${prayerTimes[nextKey]} WIB)`;
+        }
+
+        // 5. Update Grid Kartu Shalat & Indikator Aktif (Glowing & Interactive)
+        const prayerKeys = ["subuh", "dzuhur", "ashar", "maghrib", "isya"];
+        prayerKeys.forEach((k) => {
+          const cardEl = document.getElementById(`card-${k}`);
+          const labelEl = document.getElementById(`label-${k}`);
+          const timeEl = document.getElementById(`time-${k}`);
+
+          if (timeEl) {
+            timeEl.innerText = `${prayerTimes[k]} WIB`;
+          }
+
+          let name = prayerDisplayNames[k];
+          if (k === "dzuhur" && now.getDay() === 5) {
+            name = "Jum'at / Dzuhur";
+          }
+
+          if (cardEl && labelEl) {
+            const isColSpan = k === "isya" ? "col-span-2 sm:col-span-1" : "";
+            if (k === activeKey) {
+              cardEl.className = `bg-emerald-600/95 backdrop-blur-md p-4 rounded-xl text-center border-2 border-gold-400 shadow-2xl ring-4 ring-gold-400/40 scale-105 transition-all duration-300 cursor-pointer ${isColSpan}`;
+              labelEl.innerHTML = `<span class="text-xs text-gold-300 font-bold block flex items-center justify-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-ping"></span> ${name} <span class="bg-gold-400 text-slate-950 text-[10px] px-1.5 py-0.2 rounded font-extrabold">(Aktif)</span></span>`;
+            } else {
+              cardEl.className = `bg-white/10 backdrop-blur-md p-4 rounded-xl text-center border border-white/10 transition-all duration-300 cursor-pointer hover:bg-white/20 hover:scale-105 active:scale-95 group relative shadow ${isColSpan}`;
+              labelEl.innerHTML = `<span class="text-xs text-emerald-200 block font-medium">${name}</span>`;
+            }
+          }
+        });
+      }
+
+      // ==========================================
+      // MODAL PRAYER DETAIL (NIAT, DOA, HADITS)
+      // ==========================================
+      function openPrayerDetailModal(prayerKey) {
+        const detail = PRAYER_DETAILS[prayerKey];
+        if (!detail) return;
+
+        const modal = document.getElementById("prayer-detail-modal");
+        const titleEl = document.getElementById("prayer-detail-title");
+        const infoEl = document.getElementById("prayer-detail-info");
+        const niatArabEl = document.getElementById("prayer-niat-arab");
+        const niatLatinEl = document.getElementById("prayer-niat-latin");
+        const niatArtiEl = document.getElementById("prayer-niat-arti");
+        const doaEl = document.getElementById("prayer-doa-dzikir");
+        const hadithEl = document.getElementById("prayer-hadith");
+
+        if (titleEl)
+          titleEl.innerText = `${detail.name} (${prayerTimes[prayerKey]} WIB)`;
+        if (infoEl)
+          infoEl.innerText = `${detail.rakaat} • Rentang waktu: ${detail.waktu}`;
+        if (niatArabEl) niatArabEl.innerText = detail.niatArab;
+        if (niatLatinEl) niatLatinEl.innerText = `"${detail.niatLatin}"`;
+        if (niatArtiEl) niatArtiEl.innerText = `Artinya: "${detail.niatArti}"`;
+        if (doaEl) doaEl.innerText = detail.doa;
+        if (hadithEl) hadithEl.innerText = detail.hadith;
+
+        if (modal) {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        }
+      }
+
+      function closePrayerDetailModal() {
+        const modal = document.getElementById("prayer-detail-modal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      }
+
+      // ==========================================
+      // MODAL CITY PICKER & SELECTION
+      // ==========================================
+      function openCityPickerModal() {
+        renderCityList();
+        const modal = document.getElementById("city-picker-modal");
+        if (modal) {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+          const input = document.getElementById("search-city-input");
+          if (input) {
+            input.value = "";
+            input.focus();
+          }
+        }
+      }
+
+      function closeCityPickerModal() {
+        const modal = document.getElementById("city-picker-modal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      }
+
+      function renderCityList(filterText = "") {
+        const container = document.getElementById("city-list-container");
+        if (!container) return;
+
+        container.innerHTML = "";
+        const query = filterText.toLowerCase().trim();
+
+        Object.keys(INDONESIA_CITIES).forEach((key) => {
+          const c = INDONESIA_CITIES[key];
+          if (
+            query &&
+            !c.name.toLowerCase().includes(query) &&
+            !c.province.toLowerCase().includes(query)
+          ) {
+            return;
+          }
+
+          const isSelected = key === currentCityKey;
+          const div = document.createElement("div");
+          div.onclick = () => selectCity(key);
+          div.className = `p-3 rounded-xl border flex items-center justify-between cursor-pointer transition active:scale-98 ${
+            isSelected
+              ? "bg-emerald-50 border-emerald-500 text-emerald-950 font-bold"
+              : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-emerald-300"
+          }`;
+
+          div.innerHTML = `
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full ${isSelected ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-500"} flex items-center justify-center text-xs">
+                <i class="fa-solid fa-mosque"></i>
+              </div>
+              <div>
+                <p class="text-sm font-semibold">${c.name}</p>
+                <p class="text-[11px] text-slate-500">${c.province}</p>
+              </div>
+            </div>
+            ${isSelected ? '<span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-md font-bold">Terpilih</span>' : '<i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>'}
+          `;
+          container.appendChild(div);
+        });
+      }
+
+      function filterCityList(query) {
+        renderCityList(query);
+      }
+
+      function selectCity(cityKey) {
+        fetchCityPrayerTimes(cityKey);
+        closeCityPickerModal();
+        showToast(
+          `Lokasi jadwal shalat diubah ke: ${INDONESIA_CITIES[cityKey].name}`,
+        );
+      }
+
+      // ==========================================
+      // SIMULATOR WAKTU INTERAKTIF (TESTING TOOL)
+      // ==========================================
+      function toggleTimeSimulator() {
+        const bar = document.getElementById("time-simulator-bar");
+        if (bar) {
+          bar.classList.toggle("hidden");
+        }
+      }
+
+      function simulatePrayerTime(prayerKey) {
+        if (!prayerTimes[prayerKey]) return;
+        const [hh, mm] = prayerTimes[prayerKey].split(":").map(Number);
+        const realNow = new Date();
+        const simDate = new Date(realNow);
+        simDate.setHours(hh, mm + 1, 0, 0); // Diset 1 menit setelah waktu shalat dimulai agar indikator aktif menyala
+        simulationTimeOffset = simDate.getTime() - realNow.getTime();
+        updatePrayerUI();
+        showToast(
+          `Simulasi waktu shalat ${prayerDisplayNames[prayerKey]} diaktifkan!`,
+        );
+      }
+
+      function adjustSimulationHours(deltaHours) {
+        simulationTimeOffset += deltaHours * 3600 * 1000;
+        updatePrayerUI();
+        showToast(
+          `Waktu simulasi digeser ${deltaHours > 0 ? "+" : ""}${deltaHours} jam.`,
+        );
+      }
+
+      function resetSimulationTime() {
+        simulationTimeOffset = 0;
+        updatePrayerUI();
+        showToast("Waktu dikembalikan ke waktu nyata saat ini.");
+      }
+
+      // ==========================================
+      // SUARA ADZAN DEMO (WEB AUDIO API SYNTHESIZER)
+      // ==========================================
+      let audioCtx = null;
+      function playAdzanSoundDemo() {
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) {
+            showToast("Web Audio API tidak didukung pada browser Anda.");
+            return;
+          }
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const notes = [
+            { f: 392.0, d: 0.6 }, // G4
+            { f: 440.0, d: 0.8 }, // A4
+            { f: 523.25, d: 1.2 }, // C5
+            { f: 440.0, d: 0.6 }, // A4
+            { f: 392.0, d: 1.0 }, // G4
+          ];
+
+          let currTime = audioCtx.currentTime;
+          notes.forEach((note) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(note.f, currTime);
+
+            gain.gain.setValueAtTime(0.001, currTime);
+            gain.gain.exponentialRampToValueAtTime(0.3, currTime + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.0001, currTime + note.d);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(currTime);
+            osc.stop(currTime + note.d);
+            currTime += note.d + 0.1;
+          });
+
+          showToast("Memperdengarkan melodi adzan pengingat shalat...");
+        } catch (e) {
+          showToast("Berhasil memicu demo audio adzan!");
+        }
+      }
+
+      // ==========================================
+      // AUTH / PORTAL SESSION SYNCHRONIZATION
+      // ==========================================
+      function checkHeaderAuthSession() {
+        const btnLoginHeader = document.getElementById("btn-login-header");
+        if (!btnLoginHeader) return;
+
+        try {
+          const userJson = localStorage.getItem("currentUser");
+          if (userJson) {
+            const user = JSON.parse(userJson);
+            btnLoginHeader.innerHTML = `<i class="fa-solid fa-user-circle text-gold-400"></i><span>${user.name || user.role}</span><i class="fa-solid fa-arrow-right text-[10px] text-emerald-300"></i>`;
+            btnLoginHeader.href = "dashboard.html";
+          }
+        } catch (e) {}
+      }
+
+      function initPrayerTimesEngine() {
+        fetchCityPrayerTimes("semarang");
+        checkHeaderAuthSession();
+        // Jalankan sinkronisasi jam dan UI setiap 1 detik
+        setInterval(updatePrayerUI, 1000);
+      }
+
+      // Copy to Clipboard Fallback Safe Function
+      function copyToClipboard(text, bankName) {
+        const tempInput = document.createElement("input");
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        showToast(`Nomor Rekening ${bankName} (${text}) berhasil disalin!`);
+      }
+
+      // Toast Message Notification
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toast-message");
+        toastMessage.innerText = msg;
+
+        toast.classList.remove("hidden");
+        toast.classList.add("flex");
+
+        setTimeout(() => {
+          toast.classList.add("hidden");
+          toast.classList.remove("flex");
+        }, 3500);
+      }
+
+      // Modals Logic
+      function openModal(title, content) {
+        const modalTitle = document.getElementById("modal-title");
+        const modalBody = document.getElementById("modal-body");
+        const modal = document.getElementById("general-modal");
+
+        if (!modal || !modalTitle || !modalBody) return;
+
+        modalTitle.innerText = title;
+        modalBody.innerText = content;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeModal() {
+        const modal = document.getElementById("general-modal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function openEmergencyModal() {
+        const modal = document.getElementById("emergency-modal");
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeEmergencyModal() {
+        const modal = document.getElementById("emergency-modal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function openMapModal() {
+        const modal = document.getElementById("map-modal");
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeMapModal() {
+        const modal = document.getElementById("map-modal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function openDonateModal() {
+        openModal(
+          "Petunjuk Pembayaran ZIS",
+          "Silakan lakukan transfer ke salah satu rekening resmi BSI (7123-4567-89) atau BCA (088-9912-345) an. Yayasan Bina Umat Sawunggaling. Setelah transfer, tekan tombol Konfirmasi WhatsApp di bagian bawah.",
+        );
+      }
+
+      document.addEventListener("click", function (event) {
+        const generalModal = document.getElementById("general-modal");
+        const emergencyModal = document.getElementById("emergency-modal");
+        const mapModal = document.getElementById("map-modal");
+        const prayerModal = document.getElementById("prayer-detail-modal");
+        const cityModal = document.getElementById("city-picker-modal");
+
+        if (generalModal && event.target === generalModal) {
+          closeModal();
+        }
+
+        if (emergencyModal && event.target === emergencyModal) {
+          closeEmergencyModal();
+        }
+
+        if (mapModal && event.target === mapModal) {
+          closeMapModal();
+        }
+
+        if (prayerModal && event.target === prayerModal) {
+          closePrayerDetailModal();
+        }
+
+        if (cityModal && event.target === cityModal) {
+          closeCityPickerModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeModal();
+          closeEmergencyModal();
+          closeMapModal();
+          closePrayerDetailModal();
+          closeCityPickerModal();
+        }
+      });
+    </script>
+  </body>
+</html>
